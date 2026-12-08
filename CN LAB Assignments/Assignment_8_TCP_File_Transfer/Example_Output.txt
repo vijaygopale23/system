@@ -1,0 +1,191 @@
+
+EXAMPLE 1: sample.txt
+SENDER TERMINAL (input 1)
+========== TCP FILE TRANSFER SENDER ==========
+1. Text file
+2. Audio file (MP3)
+3. Video file (MP4)
+Enter choice: Connected to receiver successfully.
+
+Filename       : sample.txt
+File Size      : 579 bytes
+Buffer Size    : 1024 bytes
+Protocol       : TCP
+
+Sending file information...
+Transfer started...
+Chunk 1 : 579 bytes sent (100.00%)
+
+========== TRANSFER SUMMARY ==========
+Original File Size : 579 bytes
+Total Bytes Sent   : 579 bytes
+Total Chunks       : 1
+Transfer Progress  : 100%
+Checksum (FNV-1a)  : 71a911ef
+
+Waiting for receiver confirmation...
+Receiver Confirmation: SUCCESS
+File transferred successfully.
+
+RECEIVER TERMINAL
+========== TCP FILE TRANSFER RECEIVER ==========
+Receiver waiting for sender on port 9301...
+Sender connected successfully.
+
+File Type          : Text
+Original Filename  : sample.txt
+Output Filename    : received.txt
+Expected File Size : 579 bytes
+
+Receiving file...
+Block 1 : 579 bytes received (100.00%)
+
+========== FILE VERIFICATION ==========
+Expected Bytes    : 579
+Received Bytes    : 579
+File Size Match   : YES
+Sender Checksum   : 71a911ef
+Receiver Checksum : 71a911ef
+Checksum Match    : YES
+File saved successfully: received.txt
+Confirmation sent to sender.
+
+Byte-for-byte comparison: PASS
+
+EXAMPLE 2: audio.mp3
+SENDER TERMINAL (input 2)
+========== TCP FILE TRANSFER SENDER ==========
+1. Text file
+2. Audio file (MP3)
+3. Video file (MP4)
+Enter choice: Connected to receiver successfully.
+
+Filename       : audio.mp3
+File Size      : 320156 bytes
+Buffer Size    : 1024 bytes
+Protocol       : TCP
+
+Sending file information...
+Transfer started...
+Chunk 1 : 1024 bytes sent (0.32%)
+Chunk 2 : 1024 bytes sent (0.64%)
+Chunk 3 : 1024 bytes sent (0.96%)
+Chunk 100 : 1024 bytes sent (31.98%)
+Chunk 200 : 1024 bytes sent (63.97%)
+Chunk 300 : 1024 bytes sent (95.95%)
+Chunk 313 : 668 bytes sent (100.00%)
+
+========== TRANSFER SUMMARY ==========
+Original File Size : 320156 bytes
+Total Bytes Sent   : 320156 bytes
+Total Chunks       : 313
+Transfer Progress  : 100%
+Checksum (FNV-1a)  : 9cb28614
+
+Waiting for receiver confirmation...
+Receiver Confirmation: SUCCESS
+File transferred successfully.
+
+RECEIVER TERMINAL
+========== TCP FILE TRANSFER RECEIVER ==========
+Receiver waiting for sender on port 9301...
+Sender connected successfully.
+
+File Type          : Audio
+Original Filename  : audio.mp3
+Output Filename    : received.mp3
+Expected File Size : 320156 bytes
+
+Receiving file...
+Block 1 : 1024 bytes received (0.32%)
+Block 2 : 1024 bytes received (0.64%)
+Block 3 : 1024 bytes received (0.96%)
+Block 100 : 1024 bytes received (31.98%)
+Block 200 : 1024 bytes received (63.97%)
+Block 300 : 1024 bytes received (95.95%)
+Block 313 : 668 bytes received (100.00%)
+
+========== FILE VERIFICATION ==========
+Expected Bytes    : 320156
+Received Bytes    : 320156
+File Size Match   : YES
+Sender Checksum   : 9cb28614
+Receiver Checksum : 9cb28614
+Checksum Match    : YES
+File saved successfully: received.mp3
+Confirmation sent to sender.
+
+Byte-for-byte comparison: PASS
+
+EXAMPLE 3: video.mp4
+SENDER TERMINAL (input 3)
+========== TCP FILE TRANSFER SENDER ==========
+1. Text file
+2. Audio file (MP3)
+3. Video file (MP4)
+Enter choice: Connected to receiver successfully.
+
+Filename       : video.mp4
+File Size      : 816995 bytes
+Buffer Size    : 1024 bytes
+Protocol       : TCP
+
+Sending file information...
+Transfer started...
+Chunk 1 : 1024 bytes sent (0.13%)
+Chunk 2 : 1024 bytes sent (0.25%)
+Chunk 3 : 1024 bytes sent (0.38%)
+Chunk 100 : 1024 bytes sent (12.53%)
+Chunk 200 : 1024 bytes sent (25.07%)
+Chunk 300 : 1024 bytes sent (37.60%)
+Chunk 400 : 1024 bytes sent (50.13%)
+Chunk 500 : 1024 bytes sent (62.67%)
+Chunk 600 : 1024 bytes sent (75.20%)
+Chunk 700 : 1024 bytes sent (87.74%)
+Chunk 798 : 867 bytes sent (100.00%)
+
+========== TRANSFER SUMMARY ==========
+Original File Size : 816995 bytes
+Total Bytes Sent   : 816995 bytes
+Total Chunks       : 798
+Transfer Progress  : 100%
+Checksum (FNV-1a)  : c1293450
+
+Waiting for receiver confirmation...
+Receiver Confirmation: SUCCESS
+File transferred successfully.
+
+RECEIVER TERMINAL
+========== TCP FILE TRANSFER RECEIVER ==========
+Receiver waiting for sender on port 9301...
+Sender connected successfully.
+
+File Type          : Video
+Original Filename  : video.mp4
+Output Filename    : received.mp4
+Expected File Size : 816995 bytes
+
+Receiving file...
+Block 1 : 1024 bytes received (0.13%)
+Block 2 : 1024 bytes received (0.25%)
+Block 3 : 1024 bytes received (0.38%)
+Block 100 : 1024 bytes received (12.53%)
+Block 200 : 1024 bytes received (25.07%)
+Block 300 : 1024 bytes received (37.60%)
+Block 400 : 1024 bytes received (50.13%)
+Block 500 : 1024 bytes received (62.67%)
+Block 600 : 1024 bytes received (75.20%)
+Block 700 : 1024 bytes received (87.74%)
+Block 798 : 867 bytes received (100.00%)
+
+========== FILE VERIFICATION ==========
+Expected Bytes    : 816995
+Received Bytes    : 816995
+File Size Match   : YES
+Sender Checksum   : c1293450
+Receiver Checksum : c1293450
+Checksum Match    : YES
+File saved successfully: received.mp4
+Confirmation sent to sender.
+
+Byte-for-byte comparison: PASS

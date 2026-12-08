@@ -1,0 +1,610 @@
+===== Six-node graph =====
+
+INPUT (paste in sender terminal):
+6
+9
+0 1 4
+0 2 2
+2 1 1
+1 3 5
+2 3 8
+2 4 10
+3 4 2
+3 5 6
+4 5 3
+0
+
+SENDER OUTPUT (stdin redirected during testing):
+=============== DIJKSTRA SENDER ===============
+
+Enter number of vertices: Enter number of edges: 
+Vertex Mapping:
+0 = A
+1 = B
+2 = C
+3 = D
+4 = E
+5 = F
+
+Enter edges (source destination weight):
+
+Enter source vertex: 
+Source Node: A
+
+Graph sent successfully to receiver.
+
+RECEIVER OUTPUT:
+============== DIJKSTRA RECEIVER ==============
+
+Waiting for sender on 127.0.0.1:9201...
+
+Graph received successfully.
+
+Number of Vertices : 6
+Number of Edges    : 9
+Source Node        : A
+
+Validating edge weights...
+A -> B : 4 (Valid)
+A -> C : 2 (Valid)
+C -> B : 1 (Valid)
+B -> D : 5 (Valid)
+C -> D : 8 (Valid)
+C -> E : 10 (Valid)
+D -> E : 2 (Valid)
+D -> F : 6 (Valid)
+E -> F : 3 (Valid)
+
+Initial Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0       INF       INF       INF       INF       INF
+
+Visited Nodes: None
+INF = INFINITY
+
+STEP 1
+----------------------------------------------
+Selected Node    : A
+Minimum Distance : 0
+
+Checking neighbours of A:
+
+A -> B:
+New Distance = 0 + 4 = 4
+Old Distance = INF
+Updated Distance of B = 4
+
+A -> C:
+New Distance = 0 + 2 = 2
+Old Distance = INF
+Updated Distance of C = 2
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         4         2       INF       INF       INF
+
+Visited Nodes: [A]
+
+Next Minimum Node: C
+
+STEP 2
+----------------------------------------------
+Selected Node    : C
+Minimum Distance : 2
+
+Checking neighbours of C:
+
+C -> B:
+New Distance = 2 + 1 = 3
+Old Distance = 4
+Updated Distance of B = 3
+
+C -> D:
+New Distance = 2 + 8 = 10
+Old Distance = INF
+Updated Distance of D = 10
+
+C -> E:
+New Distance = 2 + 10 = 12
+Old Distance = INF
+Updated Distance of E = 12
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         3         2        10        12       INF
+
+Visited Nodes: [A, C]
+
+Next Minimum Node: B
+
+STEP 3
+----------------------------------------------
+Selected Node    : B
+Minimum Distance : 3
+
+Checking neighbours of B:
+
+B -> D:
+New Distance = 3 + 5 = 8
+Old Distance = 10
+Updated Distance of D = 8
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         3         2         8        12       INF
+
+Visited Nodes: [A, C, B]
+
+Next Minimum Node: D
+
+STEP 4
+----------------------------------------------
+Selected Node    : D
+Minimum Distance : 8
+
+Checking neighbours of D:
+
+D -> E:
+New Distance = 8 + 2 = 10
+Old Distance = 12
+Updated Distance of E = 10
+
+D -> F:
+New Distance = 8 + 6 = 14
+Old Distance = INF
+Updated Distance of F = 14
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         3         2         8        10        14
+
+Visited Nodes: [A, C, B, D]
+
+Next Minimum Node: E
+
+STEP 5
+----------------------------------------------
+Selected Node    : E
+Minimum Distance : 10
+
+Checking neighbours of E:
+
+E -> F:
+New Distance = 10 + 3 = 13
+Old Distance = 14
+Updated Distance of F = 13
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         3         2         8        10        13
+
+Visited Nodes: [A, C, B, D, E]
+
+Next Minimum Node: F
+
+STEP 6
+----------------------------------------------
+Selected Node    : F
+Minimum Distance : 13
+
+Checking neighbours of F:
+No outgoing neighbours.
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         3         2         8        10        13
+
+Visited Nodes: [A, C, B, D, E, F]
+
+All vertices visited successfully.
+
+================ ITERATION TABLE ================
+
+Selected             A         B         C         D         E         F
+------------------------------------------------------------------------
+Initial              0       INF       INF       INF       INF       INF
+A                    0         4         2       INF       INF       INF
+C                    0         3         2        10        12       INF
+B                    0         3         2         8        12       INF
+D                    0         3         2         8        10        14
+E                    0         3         2         8        10        13
+F                    0         3         2         8        10        13
+------------------------------------------------------------------------
+Node Selection Order: A -> C -> B -> D -> E -> F
+
+================ FINAL ROUTING TABLE ================
+
+Source Node: A
+
+Destination   Cost       Next Hop    Shortest Path
+-----------------------------------------------------
+A             0          -           A
+B             3          C           A -> C -> B
+C             2          C           A -> C
+D             8          C           A -> C -> B -> D
+E             10         C           A -> C -> B -> D -> E
+F             13         C           A -> C -> B -> D -> E -> F
+-----------------------------------------------------
+Dijkstra Algorithm Completed Successfully.
+
+
+===== Original four-node graph =====
+
+INPUT (paste in sender terminal):
+4
+5
+0 1 4
+0 2 1
+2 1 2
+1 3 1
+2 3 5
+0
+
+SENDER OUTPUT (stdin redirected during testing):
+=============== DIJKSTRA SENDER ===============
+
+Enter number of vertices: Enter number of edges: 
+Vertex Mapping:
+0 = A
+1 = B
+2 = C
+3 = D
+
+Enter edges (source destination weight):
+
+Enter source vertex: 
+Source Node: A
+
+Graph sent successfully to receiver.
+
+RECEIVER OUTPUT:
+============== DIJKSTRA RECEIVER ==============
+
+Waiting for sender on 127.0.0.1:9201...
+
+Graph received successfully.
+
+Number of Vertices : 4
+Number of Edges    : 5
+Source Node        : A
+
+Validating edge weights...
+A -> B : 4 (Valid)
+A -> C : 1 (Valid)
+C -> B : 2 (Valid)
+B -> D : 1 (Valid)
+C -> D : 5 (Valid)
+
+Initial Distance Table:
+
+Node                 A         B         C         D
+Distance             0       INF       INF       INF
+
+Visited Nodes: None
+INF = INFINITY
+
+STEP 1
+----------------------------------------------
+Selected Node    : A
+Minimum Distance : 0
+
+Checking neighbours of A:
+
+A -> B:
+New Distance = 0 + 4 = 4
+Old Distance = INF
+Updated Distance of B = 4
+
+A -> C:
+New Distance = 0 + 1 = 1
+Old Distance = INF
+Updated Distance of C = 1
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance             0         4         1       INF
+
+Visited Nodes: [A]
+
+Next Minimum Node: C
+
+STEP 2
+----------------------------------------------
+Selected Node    : C
+Minimum Distance : 1
+
+Checking neighbours of C:
+
+C -> B:
+New Distance = 1 + 2 = 3
+Old Distance = 4
+Updated Distance of B = 3
+
+C -> D:
+New Distance = 1 + 5 = 6
+Old Distance = INF
+Updated Distance of D = 6
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance             0         3         1         6
+
+Visited Nodes: [A, C]
+
+Next Minimum Node: B
+
+STEP 3
+----------------------------------------------
+Selected Node    : B
+Minimum Distance : 3
+
+Checking neighbours of B:
+
+B -> D:
+New Distance = 3 + 1 = 4
+Old Distance = 6
+Updated Distance of D = 4
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance             0         3         1         4
+
+Visited Nodes: [A, C, B]
+
+Next Minimum Node: D
+
+STEP 4
+----------------------------------------------
+Selected Node    : D
+Minimum Distance : 4
+
+Checking neighbours of D:
+No outgoing neighbours.
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance             0         3         1         4
+
+Visited Nodes: [A, C, B, D]
+
+All vertices visited successfully.
+
+================ ITERATION TABLE ================
+
+Selected             A         B         C         D
+----------------------------------------------------
+Initial              0       INF       INF       INF
+A                    0         4         1       INF
+C                    0         3         1         6
+B                    0         3         1         4
+D                    0         3         1         4
+----------------------------------------------------
+Node Selection Order: A -> C -> B -> D
+
+================ FINAL ROUTING TABLE ================
+
+Source Node: A
+
+Destination   Cost       Next Hop    Shortest Path
+-----------------------------------------------------
+A             0          -           A
+B             3          C           A -> C -> B
+C             1          C           A -> C
+D             4          C           A -> C -> B -> D
+-----------------------------------------------------
+Dijkstra Algorithm Completed Successfully.
+
+
+===== Negative edge =====
+
+INPUT (paste in sender terminal):
+3
+3
+0 1 4
+0 2 5
+1 2 -2
+0
+
+SENDER OUTPUT (stdin redirected during testing):
+=============== DIJKSTRA SENDER ===============
+
+Enter number of vertices: Enter number of edges: 
+Vertex Mapping:
+0 = A
+1 = B
+2 = C
+
+Enter edges (source destination weight):
+
+Enter source vertex: 
+Source Node: A
+
+Graph sent successfully to receiver.
+
+RECEIVER OUTPUT:
+============== DIJKSTRA RECEIVER ==============
+
+Waiting for sender on 127.0.0.1:9201...
+
+Graph received successfully.
+
+Number of Vertices : 3
+Number of Edges    : 3
+Source Node        : A
+
+Validating edge weights...
+A -> B : 4 (Valid)
+A -> C : 5 (Valid)
+B -> C : -2 (Invalid)
+
+ERROR: Negative edge weight detected.
+Dijkstra's algorithm cannot be used with negative edge weights.
+Algorithm Terminated.
+
+
+===== Negative cycle =====
+
+INPUT (paste in sender terminal):
+3
+3
+0 1 1
+1 2 -3
+2 1 1
+0
+
+SENDER OUTPUT (stdin redirected during testing):
+=============== DIJKSTRA SENDER ===============
+
+Enter number of vertices: Enter number of edges: 
+Vertex Mapping:
+0 = A
+1 = B
+2 = C
+
+Enter edges (source destination weight):
+
+Enter source vertex: 
+Source Node: A
+
+Graph sent successfully to receiver.
+
+RECEIVER OUTPUT:
+============== DIJKSTRA RECEIVER ==============
+
+Waiting for sender on 127.0.0.1:9201...
+
+Graph received successfully.
+
+Number of Vertices : 3
+Number of Edges    : 3
+Source Node        : A
+
+Validating edge weights...
+A -> B : 1 (Valid)
+B -> C : -3 (Invalid)
+C -> B : 1 (Valid)
+
+ERROR: Negative edge weight detected.
+Dijkstra's algorithm cannot be used with negative edge weights.
+Algorithm Terminated.
+
+
+===== Disconnected graph =====
+
+INPUT (paste in sender terminal):
+4
+1
+1 2 3
+1
+
+SENDER OUTPUT (stdin redirected during testing):
+=============== DIJKSTRA SENDER ===============
+
+Enter number of vertices: Enter number of edges: 
+Vertex Mapping:
+0 = A
+1 = B
+2 = C
+3 = D
+
+Enter edges (source destination weight):
+
+Enter source vertex: 
+Source Node: B
+
+Graph sent successfully to receiver.
+
+RECEIVER OUTPUT:
+============== DIJKSTRA RECEIVER ==============
+
+Waiting for sender on 127.0.0.1:9201...
+
+Graph received successfully.
+
+Number of Vertices : 4
+Number of Edges    : 1
+Source Node        : B
+
+Validating edge weights...
+B -> C : 3 (Valid)
+
+Initial Distance Table:
+
+Node                 A         B         C         D
+Distance           INF         0       INF       INF
+
+Visited Nodes: None
+INF = INFINITY
+
+STEP 1
+----------------------------------------------
+Selected Node    : B
+Minimum Distance : 0
+
+Checking neighbours of B:
+
+B -> C:
+New Distance = 0 + 3 = 3
+Old Distance = INF
+Updated Distance of C = 3
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance           INF         0         3       INF
+
+Visited Nodes: [B]
+
+Next Minimum Node: C
+
+STEP 2
+----------------------------------------------
+Selected Node    : C
+Minimum Distance : 3
+
+Checking neighbours of C:
+No outgoing neighbours.
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance           INF         0         3       INF
+
+Visited Nodes: [B, C]
+
+No more reachable unvisited vertices.
+
+================ ITERATION TABLE ================
+
+Selected             A         B         C         D
+----------------------------------------------------
+Initial            INF         0       INF       INF
+B                  INF         0         3       INF
+C                  INF         0         3       INF
+----------------------------------------------------
+Node Selection Order: B -> C
+
+================ FINAL ROUTING TABLE ================
+
+Source Node: B
+
+Destination   Cost       Next Hop    Shortest Path
+-----------------------------------------------------
+A             INF        -           Unreachable
+B             0          -           B
+C             3          C           B -> C
+D             INF        -           Unreachable
+-----------------------------------------------------
+Dijkstra Algorithm Completed Successfully.
+

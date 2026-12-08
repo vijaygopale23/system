@@ -1,0 +1,88 @@
+INPUTS (in order)
+5
+1
+2
+3
+3
+6
+1
+3
+
+SENDER OUTPUT
+Enter total number of packets: Enter transmission time (Tt) in ms: Enter propagation time (Tp) in ms: Enter sender window size: Enter number of sequence bits: Enter timeout duration in ms: Enter number of packets to lose: Enter packet numbers to lose: 
+========== SELECTIVE REPEAT ARQ ==========
+Total Packets         : 5
+Transmission Time     : 1 ms
+Propagation Time      : 2 ms
+RTT (2Tp)             : 4 ms
+Alpha                 : 2.00
+Window for Full Efficiency: 5
+Sender Window Size    : 3
+Receiver Window Size  : 3
+Sequence Bits         : 3
+Sequence Number Range : 0 to 7
+Timeout               : 6 ms
+Packets to Lose       : 3
+
+TIME             EVENT
+-----------------------------------------------
+0-1 ms	Transmitting Packet 1 (Seq 0)
+1-2 ms	Transmitting Packet 2 (Seq 1)
+2-3 ms	Transmitting Packet 3 (Seq 2)
+3-5 ms	Waiting for ACK or timeout
+5 ms		Individual ACK 1 (Seq 0) received
+                 Outstanding: [2, 3]
+5-6 ms	Transmitting Packet 4 (Seq 3)
+6 ms		Individual ACK 2 (Seq 1) received
+                 Outstanding: [3, 4]
+6-7 ms	Transmitting Packet 5 (Seq 4)
+7-9 ms	Waiting for ACK or timeout
+9 ms		TIMEOUT for Packet 3!
+9-10 ms	Retransmitting Packet 3 (Seq 2)
+10 ms		Individual ACK 4 (Seq 3) received
+                 Outstanding: [3, 5]
+10-11 ms	Waiting for ACK or timeout
+11 ms		Individual ACK 5 (Seq 4) received
+                 Outstanding: [3]
+11-14 ms	Waiting for ACK or timeout
+14 ms		Individual ACK 3 (Seq 2) received
+                 Outstanding: []
+-----------------------------------------------
+Total Original Packets : 5
+Lost Packets           : 1
+Successful Packets     : 5
+Retransmissions        : 1
+Total Transmissions    : 6
+Total Time Required    : 14 ms
+Useful Link Utilization: 35.71%
+All packets transmitted successfully.
+
+RECEIVER OUTPUT
+========== SELECTIVE REPEAT ARQ RECEIVER ==========
+Waiting for sender on UDP port 9005...
+3 ms	Packet 1 (Seq 0) received
+		Individual ACK 1 sent
+		Packet 1 delivered to upper layer
+4 ms	Packet 2 (Seq 1) received
+		Individual ACK 2 sent
+		Packet 2 delivered to upper layer
+5 ms	Packet 3 (Seq 2) simulated as LOST
+		No ACK sent
+8 ms	Packet 4 received out of order; buffered
+		Receiver Buffer: [4]
+		Individual ACK 4 sent
+9 ms	Packet 5 received out of order; buffered
+		Receiver Buffer: [4, 5]
+		Individual ACK 5 sent
+12 ms	Retransmitted Packet 3 (Seq 2) received
+		Individual ACK 3 sent
+		Packet 3 delivered to upper layer
+		Packet 4 delivered to upper layer
+		Packet 5 delivered to upper layer
+
+Total Successful Packets : 5
+Total Simulated Losses   : 1
+Out-of-Order Discards    : 0
+Out-of-Order Buffered    : 2
+Total ACKs Sent          : 5
+All packets received successfully.

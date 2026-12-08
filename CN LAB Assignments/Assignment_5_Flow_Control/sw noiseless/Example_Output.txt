@@ -1,0 +1,72 @@
+INPUTS (in order)
+5
+1
+2
+3
+3
+
+SENDER OUTPUT
+Enter total number of packets: Enter transmission time (Tt) in ms: Enter propagation time (Tp) in ms: Enter sender window size: Enter number of sequence bits: 
+========== SLIDING WINDOW NOISELESS ==========
+Total Packets         : 5
+Transmission Time     : 1 ms
+Propagation Time      : 2 ms
+RTT (2Tp)             : 4 ms
+Alpha                 : 2.00
+Window for Full Efficiency: 5
+Sender Window Size    : 3
+Receiver Window Size  : 1
+Sequence Bits         : 3
+Sequence Number Range : 0 to 7
+
+TIME             EVENT
+-----------------------------------------------
+0-1 ms	Transmitting Packet 1 (Seq 0)
+1-2 ms	Transmitting Packet 2 (Seq 1)
+2-3 ms	Transmitting Packet 3 (Seq 2)
+3-5 ms	Waiting for ACK or timeout
+5 ms		ACK 1 (Seq 0) received
+                 Outstanding: [2, 3]
+5-6 ms	Transmitting Packet 4 (Seq 3)
+6 ms		ACK 2 (Seq 1) received
+                 Outstanding: [3, 4]
+6-7 ms	Transmitting Packet 5 (Seq 4)
+7 ms		ACK 3 (Seq 2) received
+                 Outstanding: [4, 5]
+7-10 ms	Waiting for ACK or timeout
+10 ms		ACK 4 (Seq 3) received
+                 Outstanding: [5]
+10-11 ms	Waiting for ACK or timeout
+11 ms		ACK 5 (Seq 4) received
+                 Outstanding: []
+-----------------------------------------------
+Total Original Packets : 5
+Lost Packets           : 0
+Successful Packets     : 5
+Retransmissions        : 0
+Total Transmissions    : 5
+Total Time Required    : 11 ms
+Theoretical Efficiency : 60.00%
+Useful Link Utilization: 45.45%
+All packets transmitted successfully.
+
+RECEIVER OUTPUT
+========== SLIDING WINDOW NOISELESS RECEIVER ==========
+Waiting for sender on UDP port 9003...
+3 ms	Packet 1 (Seq 0) received
+		ACK 1 sent
+4 ms	Packet 2 (Seq 1) received
+		ACK 2 sent
+5 ms	Packet 3 (Seq 2) received
+		ACK 3 sent
+8 ms	Packet 4 (Seq 3) received
+		ACK 4 sent
+9 ms	Packet 5 (Seq 4) received
+		ACK 5 sent
+
+Total Successful Packets : 5
+Total Simulated Losses   : 0
+Out-of-Order Discards    : 0
+Out-of-Order Buffered    : 0
+Total ACKs Sent          : 5
+All packets received successfully.

@@ -1,0 +1,9 @@
+Compile both in this directory:
+  gcc receiver.c -o r
+  gcc sender.c -o s
+Start receiver first. Restart both between examples.
+
+Optional UDP demo
+Terminal 1: ./r 
+Terminal 2: ./s 
+(no input)

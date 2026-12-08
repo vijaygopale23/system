@@ -1,0 +1,14 @@
+Q1 - Basic network commands (Ubuntu)
+Run only on your own machine or an authorized lab network. Some commands need sudo and installed packages.
+Command | Syntax | Example | Purpose
+traceroute | traceroute destination | traceroute 127.0.0.1 | show path
+tracepath | tracepath destination | tracepath 127.0.0.1 | show path and MTU
+mtr | mtr destination | mtr -r -c 3 127.0.0.1 | latency and loss report
+iftop | sudo iftop -i interface | sudo iftop -i lo | bandwidth (q to quit)
+netstat | netstat options | netstat -tuln | listening TCP/UDP ports
+tcpdump | sudo tcpdump -i interface | sudo tcpdump -i lo -c 2 | capture own loopback test traffic
+ssh | ssh user@host | ssh student@localhost | secure login (requires local SSH server and valid account)
+nmap | nmap target | nmap 127.0.0.1 | local ports
+iptables | sudo iptables -L | sudo iptables -L | list firewall rules
+nftables | sudo nft list ruleset | sudo nft list ruleset | list firewall rules
+Use ip a to see interface names. For iftop/tcpdump generate local traffic e.g. ping -c 3 127.0.0.1 in another terminal. Do not change college firewall settings.

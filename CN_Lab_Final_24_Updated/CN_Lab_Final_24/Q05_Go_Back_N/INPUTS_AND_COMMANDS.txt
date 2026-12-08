@@ -1,0 +1,24 @@
+Compile both in this directory:
+  gcc receiver.c -o r
+  gcc sender.c -o s
+Start receiver first. Restart both between examples.
+
+One loss
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+5 3
+2 3
+2
+2
+14
+
+No loss
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+5 3
+2 3
+0
+2
+14

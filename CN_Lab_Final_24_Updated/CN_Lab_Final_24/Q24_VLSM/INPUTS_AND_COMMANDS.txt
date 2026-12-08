@@ -1,0 +1,16 @@
+Compile both in this directory:
+  gcc receiver.c -o r
+  gcc sender.c -o s
+Start receiver first. Restart both between examples.
+
+VLSM
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+192.168.1.0
+24
+4
+60
+30
+12
+6

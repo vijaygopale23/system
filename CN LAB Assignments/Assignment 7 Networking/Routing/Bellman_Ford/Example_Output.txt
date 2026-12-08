@@ -1,0 +1,740 @@
+===== Six-node graph =====
+
+INPUT (paste in sender terminal):
+6
+9
+0 1 4
+0 2 2
+2 1 1
+1 3 5
+2 3 8
+2 4 10
+3 4 2
+3 5 6
+4 5 3
+0
+
+SENDER OUTPUT (stdin redirected during testing):
+=============== BELLMAN-FORD SENDER ===============
+
+Enter number of vertices: Enter number of edges: 
+Vertex Mapping:
+0 = A
+1 = B
+2 = C
+3 = D
+4 = E
+5 = F
+
+Enter edges (source destination weight):
+
+Enter source vertex: 
+Source Node: A
+
+Graph sent successfully to receiver.
+
+RECEIVER OUTPUT:
+============== BELLMAN-FORD RECEIVER ==============
+
+Waiting for sender on 127.0.0.1:9202...
+
+Graph received successfully.
+
+Number of Vertices : 6
+Number of Edges    : 9
+Source Node        : A
+
+Maximum Iterations : 5
+
+LEVEL 0 - INITIALIZATION
+----------------------------------------------
+Allowed Edges in Path: 0
+
+Distance from source to itself = 0
+Distance to all other nodes = INF
+
+Node                 A         B         C         D         E         F
+Distance             0       INF       INF       INF       INF       INF
+
+INF = INFINITY
+
+LEVEL 1 - ITERATION 1
+----------------------------------------------
+Allowed Edges in Path: 1
+Reachable Nodes at Previous Level: [A]
+
+Checking edges:
+A -> B: 0 + (4) = 4 | INF -> 4 (Updated)
+A -> C: 0 + (2) = 2 | INF -> 2 (Updated)
+C -> B: Skipped (C was unreachable)
+B -> D: Skipped (B was unreachable)
+C -> D: Skipped (C was unreachable)
+C -> E: Skipped (C was unreachable)
+D -> E: Skipped (D was unreachable)
+D -> F: Skipped (D was unreachable)
+E -> F: Skipped (E was unreachable)
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         4         2       INF       INF       INF
+
+Updated Nodes: [B, C]
+
+LEVEL 2 - ITERATION 2
+----------------------------------------------
+Allowed Edges in Path: 2
+Reachable Nodes at Previous Level: [A, B, C]
+
+Checking edges:
+A -> B: 0 + (4) = 4 | Current Best = 4 (No Change)
+A -> C: 0 + (2) = 2 | Current Best = 2 (No Change)
+C -> B: 2 + (1) = 3 | 4 -> 3 (Updated)
+B -> D: 4 + (5) = 9 | INF -> 9 (Updated)
+C -> D: 2 + (8) = 10 | Current Best = 9 (No Change)
+C -> E: 2 + (10) = 12 | INF -> 12 (Updated)
+D -> E: Skipped (D was unreachable)
+D -> F: Skipped (D was unreachable)
+E -> F: Skipped (E was unreachable)
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         3         2         9        12       INF
+
+Updated Nodes: [B, D, E]
+
+LEVEL 3 - ITERATION 3
+----------------------------------------------
+Allowed Edges in Path: 3
+Reachable Nodes at Previous Level: [A, B, C, D, E]
+
+Checking edges:
+A -> B: 0 + (4) = 4 | Current Best = 3 (No Change)
+A -> C: 0 + (2) = 2 | Current Best = 2 (No Change)
+C -> B: 2 + (1) = 3 | Current Best = 3 (No Change)
+B -> D: 3 + (5) = 8 | 9 -> 8 (Updated)
+C -> D: 2 + (8) = 10 | Current Best = 8 (No Change)
+C -> E: 2 + (10) = 12 | Current Best = 12 (No Change)
+D -> E: 9 + (2) = 11 | 12 -> 11 (Updated)
+D -> F: 9 + (6) = 15 | INF -> 15 (Updated)
+E -> F: 12 + (3) = 15 | Current Best = 15 (No Change)
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         3         2         8        11        15
+
+Updated Nodes: [D, E, F]
+
+LEVEL 4 - ITERATION 4
+----------------------------------------------
+Allowed Edges in Path: 4
+Reachable Nodes at Previous Level: [A, B, C, D, E, F]
+
+Checking edges:
+A -> B: 0 + (4) = 4 | Current Best = 3 (No Change)
+A -> C: 0 + (2) = 2 | Current Best = 2 (No Change)
+C -> B: 2 + (1) = 3 | Current Best = 3 (No Change)
+B -> D: 3 + (5) = 8 | Current Best = 8 (No Change)
+C -> D: 2 + (8) = 10 | Current Best = 8 (No Change)
+C -> E: 2 + (10) = 12 | Current Best = 11 (No Change)
+D -> E: 8 + (2) = 10 | 11 -> 10 (Updated)
+D -> F: 8 + (6) = 14 | 15 -> 14 (Updated)
+E -> F: 11 + (3) = 14 | Current Best = 14 (No Change)
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         3         2         8        10        14
+
+Updated Nodes: [E, F]
+
+LEVEL 5 - ITERATION 5
+----------------------------------------------
+Allowed Edges in Path: 5
+Reachable Nodes at Previous Level: [A, B, C, D, E, F]
+
+Checking edges:
+A -> B: 0 + (4) = 4 | Current Best = 3 (No Change)
+A -> C: 0 + (2) = 2 | Current Best = 2 (No Change)
+C -> B: 2 + (1) = 3 | Current Best = 3 (No Change)
+B -> D: 3 + (5) = 8 | Current Best = 8 (No Change)
+C -> D: 2 + (8) = 10 | Current Best = 8 (No Change)
+C -> E: 2 + (10) = 12 | Current Best = 10 (No Change)
+D -> E: 8 + (2) = 10 | Current Best = 10 (No Change)
+D -> F: 8 + (6) = 14 | Current Best = 14 (No Change)
+E -> F: 10 + (3) = 13 | 14 -> 13 (Updated)
+
+Updated Distance Table:
+
+Node                 A         B         C         D         E         F
+Distance             0         3         2         8        10        13
+
+Updated Nodes: [F]
+
+All V-1 iterations completed.
+
+================ ITERATION TABLE ================
+
+Level                A         B         C         D         E         F
+------------------------------------------------------------------------
+0                    0       INF       INF       INF       INF       INF
+1                    0         4         2       INF       INF       INF
+2                    0         3         2         9        12       INF
+3                    0         3         2         8        11        15
+4                    0         3         2         8        10        14
+5                    0         3         2         8        10        13
+------------------------------------------------------------------------
+
+========== NEGATIVE CYCLE DETECTION ==========
+
+Performing one additional relaxation check...
+
+A -> B: 0 + (4) = 4 (No Change)
+A -> C: 0 + (2) = 2 (No Change)
+C -> B: 2 + (1) = 3 (No Change)
+B -> D: 3 + (5) = 8 (No Change)
+C -> D: 2 + (8) = 10 (No Change)
+C -> E: 2 + (10) = 12 (No Change)
+D -> E: 8 + (2) = 10 (No Change)
+D -> F: 8 + (6) = 14 (No Change)
+E -> F: 10 + (3) = 13 (No Change)
+
+No further relaxation possible.
+Result: No reachable negative-weight cycle.
+Shortest distances have converged.
+Negative Cycle Check: PASSED
+
+================ FINAL ROUTING TABLE ================
+
+Source Node: A
+
+Destination   Cost       Next Hop    Shortest Path
+-----------------------------------------------------
+A             0          -           A
+B             3          C           A -> C -> B
+C             2          C           A -> C
+D             8          C           A -> C -> B -> D
+E             10         C           A -> C -> B -> D -> E
+F             13         C           A -> C -> B -> D -> E -> F
+-----------------------------------------------------
+Bellman-Ford Algorithm Completed Successfully.
+
+
+===== Original four-node graph =====
+
+INPUT (paste in sender terminal):
+4
+5
+0 1 4
+0 2 1
+2 1 2
+1 3 1
+2 3 5
+0
+
+SENDER OUTPUT (stdin redirected during testing):
+=============== BELLMAN-FORD SENDER ===============
+
+Enter number of vertices: Enter number of edges: 
+Vertex Mapping:
+0 = A
+1 = B
+2 = C
+3 = D
+
+Enter edges (source destination weight):
+
+Enter source vertex: 
+Source Node: A
+
+Graph sent successfully to receiver.
+
+RECEIVER OUTPUT:
+============== BELLMAN-FORD RECEIVER ==============
+
+Waiting for sender on 127.0.0.1:9202...
+
+Graph received successfully.
+
+Number of Vertices : 4
+Number of Edges    : 5
+Source Node        : A
+
+Maximum Iterations : 3
+
+LEVEL 0 - INITIALIZATION
+----------------------------------------------
+Allowed Edges in Path: 0
+
+Distance from source to itself = 0
+Distance to all other nodes = INF
+
+Node                 A         B         C         D
+Distance             0       INF       INF       INF
+
+INF = INFINITY
+
+LEVEL 1 - ITERATION 1
+----------------------------------------------
+Allowed Edges in Path: 1
+Reachable Nodes at Previous Level: [A]
+
+Checking edges:
+A -> B: 0 + (4) = 4 | INF -> 4 (Updated)
+A -> C: 0 + (1) = 1 | INF -> 1 (Updated)
+C -> B: Skipped (C was unreachable)
+B -> D: Skipped (B was unreachable)
+C -> D: Skipped (C was unreachable)
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance             0         4         1       INF
+
+Updated Nodes: [B, C]
+
+LEVEL 2 - ITERATION 2
+----------------------------------------------
+Allowed Edges in Path: 2
+Reachable Nodes at Previous Level: [A, B, C]
+
+Checking edges:
+A -> B: 0 + (4) = 4 | Current Best = 4 (No Change)
+A -> C: 0 + (1) = 1 | Current Best = 1 (No Change)
+C -> B: 1 + (2) = 3 | 4 -> 3 (Updated)
+B -> D: 4 + (1) = 5 | INF -> 5 (Updated)
+C -> D: 1 + (5) = 6 | Current Best = 5 (No Change)
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance             0         3         1         5
+
+Updated Nodes: [B, D]
+
+LEVEL 3 - ITERATION 3
+----------------------------------------------
+Allowed Edges in Path: 3
+Reachable Nodes at Previous Level: [A, B, C, D]
+
+Checking edges:
+A -> B: 0 + (4) = 4 | Current Best = 3 (No Change)
+A -> C: 0 + (1) = 1 | Current Best = 1 (No Change)
+C -> B: 1 + (2) = 3 | Current Best = 3 (No Change)
+B -> D: 3 + (1) = 4 | 5 -> 4 (Updated)
+C -> D: 1 + (5) = 6 | Current Best = 4 (No Change)
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance             0         3         1         4
+
+Updated Nodes: [D]
+
+All V-1 iterations completed.
+
+================ ITERATION TABLE ================
+
+Level                A         B         C         D
+----------------------------------------------------
+0                    0       INF       INF       INF
+1                    0         4         1       INF
+2                    0         3         1         5
+3                    0         3         1         4
+----------------------------------------------------
+
+========== NEGATIVE CYCLE DETECTION ==========
+
+Performing one additional relaxation check...
+
+A -> B: 0 + (4) = 4 (No Change)
+A -> C: 0 + (1) = 1 (No Change)
+C -> B: 1 + (2) = 3 (No Change)
+B -> D: 3 + (1) = 4 (No Change)
+C -> D: 1 + (5) = 6 (No Change)
+
+No further relaxation possible.
+Result: No reachable negative-weight cycle.
+Shortest distances have converged.
+Negative Cycle Check: PASSED
+
+================ FINAL ROUTING TABLE ================
+
+Source Node: A
+
+Destination   Cost       Next Hop    Shortest Path
+-----------------------------------------------------
+A             0          -           A
+B             3          C           A -> C -> B
+C             1          C           A -> C
+D             4          C           A -> C -> B -> D
+-----------------------------------------------------
+Bellman-Ford Algorithm Completed Successfully.
+
+
+===== Negative edge =====
+
+INPUT (paste in sender terminal):
+3
+3
+0 1 4
+0 2 5
+1 2 -2
+0
+
+SENDER OUTPUT (stdin redirected during testing):
+=============== BELLMAN-FORD SENDER ===============
+
+Enter number of vertices: Enter number of edges: 
+Vertex Mapping:
+0 = A
+1 = B
+2 = C
+
+Enter edges (source destination weight):
+
+Enter source vertex: 
+Source Node: A
+
+Graph sent successfully to receiver.
+
+RECEIVER OUTPUT:
+============== BELLMAN-FORD RECEIVER ==============
+
+Waiting for sender on 127.0.0.1:9202...
+
+Graph received successfully.
+
+Number of Vertices : 3
+Number of Edges    : 3
+Source Node        : A
+
+Maximum Iterations : 2
+
+LEVEL 0 - INITIALIZATION
+----------------------------------------------
+Allowed Edges in Path: 0
+
+Distance from source to itself = 0
+Distance to all other nodes = INF
+
+Node                 A         B         C
+Distance             0       INF       INF
+
+INF = INFINITY
+
+LEVEL 1 - ITERATION 1
+----------------------------------------------
+Allowed Edges in Path: 1
+Reachable Nodes at Previous Level: [A]
+
+Checking edges:
+A -> B: 0 + (4) = 4 | INF -> 4 (Updated)
+A -> C: 0 + (5) = 5 | INF -> 5 (Updated)
+B -> C: Skipped (B was unreachable)
+
+Updated Distance Table:
+
+Node                 A         B         C
+Distance             0         4         5
+
+Updated Nodes: [B, C]
+
+LEVEL 2 - ITERATION 2
+----------------------------------------------
+Allowed Edges in Path: 2
+Reachable Nodes at Previous Level: [A, B, C]
+
+Checking edges:
+A -> B: 0 + (4) = 4 | Current Best = 4 (No Change)
+A -> C: 0 + (5) = 5 | Current Best = 5 (No Change)
+B -> C: 4 + (-2) = 2 | 5 -> 2 (Updated)
+
+Updated Distance Table:
+
+Node                 A         B         C
+Distance             0         4         2
+
+Updated Nodes: [C]
+
+All V-1 iterations completed.
+
+================ ITERATION TABLE ================
+
+Level                A         B         C
+------------------------------------------
+0                    0       INF       INF
+1                    0         4         5
+2                    0         4         2
+------------------------------------------
+
+========== NEGATIVE CYCLE DETECTION ==========
+
+Performing one additional relaxation check...
+
+A -> B: 0 + (4) = 4 (No Change)
+A -> C: 0 + (5) = 5 (No Change)
+B -> C: 4 + (-2) = 2 (No Change)
+
+No further relaxation possible.
+Result: No reachable negative-weight cycle.
+Shortest distances have converged.
+Negative Cycle Check: PASSED
+
+================ FINAL ROUTING TABLE ================
+
+Source Node: A
+
+Destination   Cost       Next Hop    Shortest Path
+-----------------------------------------------------
+A             0          -           A
+B             4          B           A -> B
+C             2          B           A -> B -> C
+-----------------------------------------------------
+Bellman-Ford Algorithm Completed Successfully.
+
+
+===== Negative cycle =====
+
+INPUT (paste in sender terminal):
+3
+3
+0 1 1
+1 2 -3
+2 1 1
+0
+
+SENDER OUTPUT (stdin redirected during testing):
+=============== BELLMAN-FORD SENDER ===============
+
+Enter number of vertices: Enter number of edges: 
+Vertex Mapping:
+0 = A
+1 = B
+2 = C
+
+Enter edges (source destination weight):
+
+Enter source vertex: 
+Source Node: A
+
+Graph sent successfully to receiver.
+
+RECEIVER OUTPUT:
+============== BELLMAN-FORD RECEIVER ==============
+
+Waiting for sender on 127.0.0.1:9202...
+
+Graph received successfully.
+
+Number of Vertices : 3
+Number of Edges    : 3
+Source Node        : A
+
+Maximum Iterations : 2
+
+LEVEL 0 - INITIALIZATION
+----------------------------------------------
+Allowed Edges in Path: 0
+
+Distance from source to itself = 0
+Distance to all other nodes = INF
+
+Node                 A         B         C
+Distance             0       INF       INF
+
+INF = INFINITY
+
+LEVEL 1 - ITERATION 1
+----------------------------------------------
+Allowed Edges in Path: 1
+Reachable Nodes at Previous Level: [A]
+
+Checking edges:
+A -> B: 0 + (1) = 1 | INF -> 1 (Updated)
+B -> C: Skipped (B was unreachable)
+C -> B: Skipped (C was unreachable)
+
+Updated Distance Table:
+
+Node                 A         B         C
+Distance             0         1       INF
+
+Updated Nodes: [B]
+
+LEVEL 2 - ITERATION 2
+----------------------------------------------
+Allowed Edges in Path: 2
+Reachable Nodes at Previous Level: [A, B]
+
+Checking edges:
+A -> B: 0 + (1) = 1 | Current Best = 1 (No Change)
+B -> C: 1 + (-3) = -2 | INF -> -2 (Updated)
+C -> B: Skipped (C was unreachable)
+
+Updated Distance Table:
+
+Node                 A         B         C
+Distance             0         1        -2
+
+Updated Nodes: [C]
+
+All V-1 iterations completed.
+
+================ ITERATION TABLE ================
+
+Level                A         B         C
+------------------------------------------
+0                    0       INF       INF
+1                    0         1       INF
+2                    0         1        -2
+------------------------------------------
+
+========== NEGATIVE CYCLE DETECTION ==========
+
+Performing one additional relaxation check...
+
+A -> B: 0 + (1) = 1 (No Change)
+B -> C: 1 + (-3) = -2 (No Change)
+C -> B: -2 + (1) = -1 | 1 -> -1 (Further relaxation possible)
+
+NEGATIVE WEIGHT CYCLE DETECTED!
+Cycle: B -> C -> B
+Cycle Weight: -3 + 1 = -2
+No finite shortest paths exist for nodes affected by the negative cycle.
+Algorithm Terminated.
+
+
+===== Disconnected graph =====
+
+INPUT (paste in sender terminal):
+4
+1
+1 2 3
+1
+
+SENDER OUTPUT (stdin redirected during testing):
+=============== BELLMAN-FORD SENDER ===============
+
+Enter number of vertices: Enter number of edges: 
+Vertex Mapping:
+0 = A
+1 = B
+2 = C
+3 = D
+
+Enter edges (source destination weight):
+
+Enter source vertex: 
+Source Node: B
+
+Graph sent successfully to receiver.
+
+RECEIVER OUTPUT:
+============== BELLMAN-FORD RECEIVER ==============
+
+Waiting for sender on 127.0.0.1:9202...
+
+Graph received successfully.
+
+Number of Vertices : 4
+Number of Edges    : 1
+Source Node        : B
+
+Maximum Iterations : 3
+
+LEVEL 0 - INITIALIZATION
+----------------------------------------------
+Allowed Edges in Path: 0
+
+Distance from source to itself = 0
+Distance to all other nodes = INF
+
+Node                 A         B         C         D
+Distance           INF         0       INF       INF
+
+INF = INFINITY
+
+LEVEL 1 - ITERATION 1
+----------------------------------------------
+Allowed Edges in Path: 1
+Reachable Nodes at Previous Level: [B]
+
+Checking edges:
+B -> C: 0 + (3) = 3 | INF -> 3 (Updated)
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance           INF         0         3       INF
+
+Updated Nodes: [C]
+
+LEVEL 2 - ITERATION 2
+----------------------------------------------
+Allowed Edges in Path: 2
+Reachable Nodes at Previous Level: [B, C]
+
+Checking edges:
+B -> C: 0 + (3) = 3 | Current Best = 3 (No Change)
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance           INF         0         3       INF
+
+Updated Nodes: []
+
+LEVEL 3 - ITERATION 3
+----------------------------------------------
+Allowed Edges in Path: 3
+Reachable Nodes at Previous Level: [B, C]
+
+Checking edges:
+B -> C: 0 + (3) = 3 | Current Best = 3 (No Change)
+
+Updated Distance Table:
+
+Node                 A         B         C         D
+Distance           INF         0         3       INF
+
+Updated Nodes: []
+
+All V-1 iterations completed.
+
+================ ITERATION TABLE ================
+
+Level                A         B         C         D
+----------------------------------------------------
+0                  INF         0       INF       INF
+1                  INF         0         3       INF
+2                  INF         0         3       INF
+3                  INF         0         3       INF
+----------------------------------------------------
+
+========== NEGATIVE CYCLE DETECTION ==========
+
+Performing one additional relaxation check...
+
+B -> C: 0 + (3) = 3 (No Change)
+
+No further relaxation possible.
+Result: No reachable negative-weight cycle.
+Shortest distances have converged.
+Negative Cycle Check: PASSED
+
+================ FINAL ROUTING TABLE ================
+
+Source Node: B
+
+Destination   Cost       Next Hop    Shortest Path
+-----------------------------------------------------
+A             INF        -           Unreachable
+B             0          -           B
+C             3          C           B -> C
+D             INF        -           Unreachable
+-----------------------------------------------------
+Bellman-Ford Algorithm Completed Successfully.
+

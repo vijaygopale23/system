@@ -1,0 +1,30 @@
+Compile both in this directory:
+  gcc receiver.c -o r
+  gcc sender.c -o s
+Start receiver first. Restart both between examples.
+
+Screenshot
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+10010110
+e
+y
+5
+
+16-bit correction
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+0100000101000010
+e
+y
+4
+
+16-bit odd parity, no error
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+0100000101000010
+o
+n

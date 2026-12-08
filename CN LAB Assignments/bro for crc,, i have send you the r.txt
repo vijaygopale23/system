@@ -1,0 +1,8 @@
+bro for crc,, i have send you the required output, but this is very lenghty so you shoud show the xor operations but try to show min output so that our code will be memorizable
+refer ss for hamming code ip and op correction
+the gbn code is quite correct, just add timers if you havent added and add rtt also 
+for sr , i dont know why you sent packet 5 after lost packet 2 ack send and receiver, cause i heard that in sr we firstly send and ack all the packets and after timeout we will send the lost packet and receive ack, actually i dont know abput what is correct so verify it and correct it, and also show timers if you havent added and add rtt also 
+and for fhss, ip & op should be same as given in ss i have sent , do same for dsss
+in sw noiseless do this if not did "Display Timers and total time in each sender and Receivers window with help of 
+outstanding, acknowledge and Transmitted array."
+ 

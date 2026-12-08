@@ -1,0 +1,25 @@
+Flow Control
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment_5_Flow_Control/s&w noiseless"
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment_5_Flow_Control/s&w noisy"
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment_5_Flow_Control/sw noiseless"
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment_5_Flow_Control/gbn"
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment_5_Flow_Control/sr"
+
+Error Control
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment_6_Error_Control/crc"
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment_6_Error_Control/hamming"
+
+Networking
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment 7 Networking/ipclass"
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment 7 Networking/Subnetting/fixed"
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment 7 Networking/Subnetting/vairable"
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment 7 Networking/Routing/Bellman-Ford"
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment 7 Networking/Routing/Dijkstra"
+
+File Transfer
+cd "/mnt/c/Users/LENOVO/Desktop/CN LAB Assignments/Assignment_8_TCP_File_Transfer"
+
+
+
+
+

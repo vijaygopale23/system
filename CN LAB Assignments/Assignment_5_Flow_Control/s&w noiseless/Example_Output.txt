@@ -1,0 +1,70 @@
+INPUTS (in order)
+5
+1
+2
+
+SENDER OUTPUT
+Enter total number of packets: Enter transmission time (Tt) in ms: Enter propagation time (Tp) in ms: 
+========== STOP AND WAIT NOISELESS ==========
+Total Packets         : 5
+Transmission Time     : 1 ms
+Propagation Time      : 2 ms
+RTT (2Tp)             : 4 ms
+Sender Window Size    : 1
+Receiver Window Size  : 1
+Sequence Bits         : 1
+Sequence Number Range : 0 to 1
+
+TIME             EVENT
+-----------------------------------------------
+0-1 ms	Transmitting Packet 1 (Seq 0)
+1-5 ms	Waiting for ACK or timeout
+5 ms		ACK 1 (Seq 0) received
+                 Outstanding: []
+5-6 ms	Transmitting Packet 2 (Seq 1)
+6-10 ms	Waiting for ACK or timeout
+10 ms		ACK 2 (Seq 1) received
+                 Outstanding: []
+10-11 ms	Transmitting Packet 3 (Seq 0)
+11-15 ms	Waiting for ACK or timeout
+15 ms		ACK 3 (Seq 0) received
+                 Outstanding: []
+15-16 ms	Transmitting Packet 4 (Seq 1)
+16-20 ms	Waiting for ACK or timeout
+20 ms		ACK 4 (Seq 1) received
+                 Outstanding: []
+20-21 ms	Transmitting Packet 5 (Seq 0)
+21-25 ms	Waiting for ACK or timeout
+25 ms		ACK 5 (Seq 0) received
+                 Outstanding: []
+-----------------------------------------------
+Total Original Packets : 5
+Lost Packets           : 0
+Successful Packets     : 5
+Retransmissions        : 0
+Total Transmissions    : 5
+Total Time Required    : 25 ms
+Theoretical Efficiency : 20.00%
+Useful Link Utilization: 20.00%
+All packets transmitted successfully.
+
+RECEIVER OUTPUT
+========== STOP AND WAIT NOISELESS RECEIVER ==========
+Waiting for sender on UDP port 9001...
+3 ms	Packet 1 (Seq 0) received
+		ACK 1 sent
+8 ms	Packet 2 (Seq 1) received
+		ACK 2 sent
+13 ms	Packet 3 (Seq 0) received
+		ACK 3 sent
+18 ms	Packet 4 (Seq 1) received
+		ACK 4 sent
+23 ms	Packet 5 (Seq 0) received
+		ACK 5 sent
+
+Total Successful Packets : 5
+Total Simulated Losses   : 0
+Out-of-Order Discards    : 0
+Out-of-Order Buffered    : 0
+Total ACKs Sent          : 5
+All packets received successfully.

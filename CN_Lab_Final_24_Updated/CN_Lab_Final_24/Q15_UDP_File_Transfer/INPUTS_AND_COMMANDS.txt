@@ -1,0 +1,32 @@
+Compile both in this directory:
+  gcc receiver.c -o r
+  gcc sender.c -o s
+Start receiver first. Restart both between examples.
+
+script.sh
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+1
+script.sh
+
+sample.txt
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+2
+sample.txt
+
+audio.mp3
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+3
+audio.mp3
+
+video.mp4
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+4
+video.mp4

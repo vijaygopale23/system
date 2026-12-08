@@ -1,0 +1,294 @@
+Actual captured terminal output from the compiled programs.
+Restart receiver and sender for each example.
+
+INPUTS: 1011001, e, n
+
+--- SENDER TERMINAL ---
+============= HAMMING CODE SENDER =============
+
+Enter data bits (7 or 8 bits): 1011001
+Choose parity (e/o): e
+
+Original Data      : 1011001
+Data Length (m)    : 7
+Parity Type        : Even
+
+---------- PARITY BIT CALCULATION ----------
+
+r = 1 : 2^1 = 2 < 9
+r = 2 : 2^2 = 4 < 10
+r = 3 : 2^3 = 8 < 11
+r = 4 : 2^4 = 16 >= 12
+
+Required Parity Bits (r) : 4
+Total Code Length (n)   : 11
+Parity Positions : 1, 2, 4, 8
+
+---------- DATA BIT PLACEMENT ----------
+
+Position : 11  10  9   8   7   6   5   4   3   2   1   
+Data     : 1   0   1   P8  1   0   0   P4  1   P2  P1  
+
+---------- PARITY CALCULATION ----------
+
+P1 checks: 1, 3, 5, 7, 9, 11
+P1 = 0
+
+P2 checks: 2, 3, 6, 7, 10, 11
+P2 = 1
+
+P4 checks: 4, 5, 6, 7
+P4 = 1
+
+P8 checks: 8, 9, 10, 11
+P8 = 0
+
+Generated Hamming Code : 10101001110
+Codeword Length        : 11 bits
+
+Manipulate bit? (y/n): n
+Bit Manipulation       : No
+Transmitted Codeword   : 10101001110
+
+Data sent successfully to receiver (UDP datagram sent).
+
+--- RECEIVER TERMINAL ---
+============= HAMMING CODE RECEIVER =============
+
+Waiting for sender on UDP port 9102...
+Received Codeword : 10101001110
+Parity Type       : Even
+Codeword Length   : 11 bits
+
+---------- PARITY VERIFICATION ----------
+
+P1 Check = 0 (Passed)
+P2 Check = 0 (Passed)
+P4 Check = 0 (Passed)
+P8 Check = 0 (Passed)
+
+---------- SYNDROME CALCULATION ----------
+
+Syndrome (P8 P4 P2 P1) : 0000
+Error Position = (0 x 8) + (0 x 4) + (0 x 2) + (0 x 1)
+Error Position = 0
+
+Received Codeword  : 10101001110
+Corrected Codeword : 10101001110
+
+Result             : NO ERROR DETECTED
+Recovered Data     : 1011001
+ASCII Character    : Y
+Decimal Value      : 89
+
+Data accepted successfully (single-error model).
+
+=================================================================
+
+INPUTS: 01011001, e, y, 6
+
+--- SENDER TERMINAL ---
+============= HAMMING CODE SENDER =============
+
+Enter data bits (7 or 8 bits): 01011001
+Choose parity (e/o): e
+
+Original Data      : 01011001
+Data Length (m)    : 8
+Parity Type        : Even
+
+---------- PARITY BIT CALCULATION ----------
+
+r = 1 : 2^1 = 2 < 10
+r = 2 : 2^2 = 4 < 11
+r = 3 : 2^3 = 8 < 12
+r = 4 : 2^4 = 16 >= 13
+
+Required Parity Bits (r) : 4
+Total Code Length (n)   : 12
+Parity Positions : 1, 2, 4, 8
+
+---------- DATA BIT PLACEMENT ----------
+
+Position : 12  11  10  9   8   7   6   5   4   3   2   1   
+Data     : 0   1   0   1   P8  1   0   0   P4  1   P2  P1  
+
+---------- PARITY CALCULATION ----------
+
+P1 checks: 1, 3, 5, 7, 9, 11
+P1 = 0
+
+P2 checks: 2, 3, 6, 7, 10, 11
+P2 = 1
+
+P4 checks: 4, 5, 6, 7, 12
+P4 = 1
+
+P8 checks: 8, 9, 10, 11, 12
+P8 = 0
+
+Generated Hamming Code : 010101001110
+Codeword Length        : 12 bits
+
+Manipulate bit? (y/n): y
+Enter bit position to flip (from right): 6
+
+---------- ERROR MANIPULATION ----------
+Selected Position : 6
+Original Bit      : 0
+Before Manipulation : 010101001110
+Modified Bit      : 1
+After Manipulation  : 010101101110
+Transmitted Codeword   : 010101101110
+
+Data sent successfully to receiver (UDP datagram sent).
+
+--- RECEIVER TERMINAL ---
+============= HAMMING CODE RECEIVER =============
+
+Waiting for sender on UDP port 9102...
+Received Codeword : 010101101110
+Parity Type       : Even
+Codeword Length   : 12 bits
+
+---------- PARITY VERIFICATION ----------
+
+P1 Check = 0 (Passed)
+P2 Check = 1 (Failed)
+P4 Check = 1 (Failed)
+P8 Check = 0 (Passed)
+
+---------- SYNDROME CALCULATION ----------
+
+Syndrome (P8 P4 P2 P1) : 0110
+Error Position = (0 x 8) + (1 x 4) + (1 x 2) + (0 x 1)
+Error Position = 6
+
+Result : SINGLE-BIT ERROR DETECTED (assuming at most one error)
+
+---------- ERROR CORRECTION ----------
+Incorrect Bit Position : 6
+Received Bit           : 1
+Corrected Bit          : 0
+
+Received Codeword  : 010101101110
+Corrected Codeword : 010101001110
+
+Rechecking parity...
+P1 Check = 0 (Passed)
+P2 Check = 0 (Passed)
+P4 Check = 0 (Passed)
+P8 Check = 0 (Passed)
+New Syndrome = 0000
+
+Result             : ERROR CORRECTED
+Recovered Data     : 01011001
+ASCII Character    : Y
+Decimal Value      : 89
+
+Data accepted successfully (single-error model).
+
+=================================================================
+
+INPUTS: 01011001, o, y, 6
+
+--- SENDER TERMINAL ---
+============= HAMMING CODE SENDER =============
+
+Enter data bits (7 or 8 bits): 01011001
+Choose parity (e/o): o
+
+Original Data      : 01011001
+Data Length (m)    : 8
+Parity Type        : Odd
+
+---------- PARITY BIT CALCULATION ----------
+
+r = 1 : 2^1 = 2 < 10
+r = 2 : 2^2 = 4 < 11
+r = 3 : 2^3 = 8 < 12
+r = 4 : 2^4 = 16 >= 13
+
+Required Parity Bits (r) : 4
+Total Code Length (n)   : 12
+Parity Positions : 1, 2, 4, 8
+
+---------- DATA BIT PLACEMENT ----------
+
+Position : 12  11  10  9   8   7   6   5   4   3   2   1   
+Data     : 0   1   0   1   P8  1   0   0   P4  1   P2  P1  
+
+---------- PARITY CALCULATION ----------
+
+P1 checks: 1, 3, 5, 7, 9, 11
+P1 = 1
+
+P2 checks: 2, 3, 6, 7, 10, 11
+P2 = 0
+
+P4 checks: 4, 5, 6, 7, 12
+P4 = 0
+
+P8 checks: 8, 9, 10, 11, 12
+P8 = 1
+
+Generated Hamming Code : 010111000101
+Codeword Length        : 12 bits
+
+Manipulate bit? (y/n): y
+Enter bit position to flip (from right): 6
+
+---------- ERROR MANIPULATION ----------
+Selected Position : 6
+Original Bit      : 0
+Before Manipulation : 010111000101
+Modified Bit      : 1
+After Manipulation  : 010111100101
+Transmitted Codeword   : 010111100101
+
+Data sent successfully to receiver (UDP datagram sent).
+
+--- RECEIVER TERMINAL ---
+============= HAMMING CODE RECEIVER =============
+
+Waiting for sender on UDP port 9102...
+Received Codeword : 010111100101
+Parity Type       : Odd
+Codeword Length   : 12 bits
+
+---------- PARITY VERIFICATION ----------
+
+P1 Check = 0 (Passed)
+P2 Check = 1 (Failed)
+P4 Check = 1 (Failed)
+P8 Check = 0 (Passed)
+
+---------- SYNDROME CALCULATION ----------
+
+Syndrome (P8 P4 P2 P1) : 0110
+Error Position = (0 x 8) + (1 x 4) + (1 x 2) + (0 x 1)
+Error Position = 6
+
+Result : SINGLE-BIT ERROR DETECTED (assuming at most one error)
+
+---------- ERROR CORRECTION ----------
+Incorrect Bit Position : 6
+Received Bit           : 1
+Corrected Bit          : 0
+
+Received Codeword  : 010111100101
+Corrected Codeword : 010111000101
+
+Rechecking parity...
+P1 Check = 0 (Passed)
+P2 Check = 0 (Passed)
+P4 Check = 0 (Passed)
+P8 Check = 0 (Passed)
+New Syndrome = 0000
+
+Result             : ERROR CORRECTED
+Recovered Data     : 01011001
+ASCII Character    : Y
+Decimal Value      : 89
+
+Data accepted successfully (single-error model).

@@ -1,0 +1,93 @@
+CN LAB - QUESTION-WISE FOLDER COMMANDS
+======================================
+For WSL Ubuntu on Windows. Assumes CN_Lab_Final_24 is extracted directly on the LENOVO user Desktop.
+If extracted elsewhere, change the path accordingly. Copy the required cd command into both terminals.
+Each command works independently from any current directory.
+
+Q01 Basic Network Commands
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q01_Basic_Network_Commands"
+
+Q02 Hello TCP UDP - TCP
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q02_Hello_TCP_UDP/TCP"
+
+Q02 Hello TCP UDP - UDP
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q02_Hello_TCP_UDP/UDP"
+
+Q03 CRC
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q03_CRC"
+
+Q04 Hamming
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q04_Hamming"
+
+Q05 Go Back N
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q05_Go_Back_N"
+
+Q06 Selective Repeat
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q06_Selective_Repeat"
+
+Q07 FHSS
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q07_FHSS"
+
+Q08 DSSS
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q08_DSSS"
+
+Q09 Stop and Wait
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q09_Stop_and_Wait"
+
+Q10 One Bit Sliding Window
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q10_One_Bit_Sliding_Window"
+
+Q11 IP Class and Type
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q11_IP_Class_and_Type"
+
+Q12 FLSM
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q12_FLSM"
+
+Q13 TCP Hello Both Ways
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q13_TCP_Hello_Both_Ways"
+
+Q14 TCP File Transfer
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q14_TCP_File_Transfer"
+
+Q15 UDP File Transfer
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q15_UDP_File_Transfer"
+
+Q16 RIP and OSPF
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q16_RIP_and_OSPF"
+
+Q17 OSPF Dijkstra
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q17_OSPF_Dijkstra"
+
+Q18 Packet Analysis
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q18_Packet_Analysis"
+
+Q19 FLSM
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q19_FLSM"
+
+Q20 Byte Count
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q20_Byte_Count"
+
+Q21 Byte Stuffing
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q21_Byte_Stuffing"
+
+Q22 Bit Stuffing
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q22_Bit_Stuffing"
+
+Q23 Packet Analysis
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q23_Packet_Analysis"
+
+Q24 VLSM
+cd "/mnt/c/Users/LENOVO/Desktop/CN_Lab_Final_24/Q24_VLSM"
+
+COMMON COMPILE AND RUN COMMANDS
+-------------------------------
+Terminal 1 (receiver):
+gcc receiver.c -o r
+./r
+
+Terminal 2 (sender):
+gcc sender.c -o s
+./s
+
+For Q18 and Q23, use ./s sample.pcap instead of ./s.
+Q1 is a terminal-command question; its socket demo is optional.

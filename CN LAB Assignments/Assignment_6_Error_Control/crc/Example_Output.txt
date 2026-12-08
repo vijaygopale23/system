@@ -1,0 +1,252 @@
+Actual captured terminal output from the compiled programs.
+Restart receiver and sender for each example.
+
+INPUTS: 1011001, 1101, n
+
+--- SENDER TERMINAL ---
+=============== CRC SENDER ===============
+
+Enter data bits (7 or 8 bits): 1011001
+Enter generator key: 1101
+
+Original Data        : 1011001
+Data Length          : 7 bits
+Generator Key        : 1101
+Generator Length     : 4 bits
+Generator Degree     : 3
+
+Appending 3 zeros...
+Extended Data        : 1011001000
+
+---------- MODULO-2 DIVISION ----------
+
+XOR at Position 0 (zero-based):
+Before XOR : 1011001000
+After XOR  : 0110001000
+
+XOR at Position 1 (zero-based):
+Before XOR : 0110001000
+After XOR  : 0000101000
+
+XOR at Position 4 (zero-based):
+Before XOR : 0000101000
+After XOR  : 0000011100
+
+XOR at Position 5 (zero-based):
+Before XOR : 0000011100
+After XOR  : 0000000110
+
+---------------------------------------
+
+CRC Remainder        : 110
+Original Data        : 1011001
+Generated Codeword   : 1011001110
+Codeword Length      : 10 bits
+
+Manipulate bit? (y/n): n
+Bit Manipulation     : No
+Transmitted Codeword : 1011001110
+
+Data sent successfully to receiver (UDP datagram sent).
+
+--- RECEIVER TERMINAL ---
+=============== CRC RECEIVER ===============
+
+Waiting for sender on UDP port 9101...
+Received Codeword : 1011001110
+Generator Key     : 1101
+Codeword Length   : 10 bits
+
+---------- MODULO-2 DIVISION ----------
+
+XOR at Position 0 (zero-based):
+Before XOR : 1011001110
+After XOR  : 0110001110
+
+XOR at Position 1 (zero-based):
+Before XOR : 0110001110
+After XOR  : 0000101110
+
+XOR at Position 4 (zero-based):
+Before XOR : 0000101110
+After XOR  : 0000011010
+
+XOR at Position 5 (zero-based):
+Before XOR : 0000011010
+After XOR  : 0000000000
+
+---------------------------------------
+Received Remainder : 000
+
+Result             : NO ERROR DETECTED
+Status             : DATA ACCEPTED
+Recovered Data     : 1011001
+ASCII Character    : Y
+Decimal Value      : 89
+
+=================================================================
+
+INPUTS: 1011001, 1101, y, 1
+
+--- SENDER TERMINAL ---
+=============== CRC SENDER ===============
+
+Enter data bits (7 or 8 bits): 1011001
+Enter generator key: 1101
+
+Original Data        : 1011001
+Data Length          : 7 bits
+Generator Key        : 1101
+Generator Length     : 4 bits
+Generator Degree     : 3
+
+Appending 3 zeros...
+Extended Data        : 1011001000
+
+---------- MODULO-2 DIVISION ----------
+
+XOR at Position 0 (zero-based):
+Before XOR : 1011001000
+After XOR  : 0110001000
+
+XOR at Position 1 (zero-based):
+Before XOR : 0110001000
+After XOR  : 0000101000
+
+XOR at Position 4 (zero-based):
+Before XOR : 0000101000
+After XOR  : 0000011100
+
+XOR at Position 5 (zero-based):
+Before XOR : 0000011100
+After XOR  : 0000000110
+
+---------------------------------------
+
+CRC Remainder        : 110
+Original Data        : 1011001
+Generated Codeword   : 1011001110
+Codeword Length      : 10 bits
+
+Manipulate bit? (y/n): y
+Enter bit position to flip (from left): 1
+
+---------- ERROR MANIPULATION ----------
+Selected Bit Position : 1
+Original Bit          : 1
+Codeword Before Error : 1011001110
+Modified Bit          : 0
+Codeword After Error  : 0011001110
+Transmitted Codeword : 0011001110
+
+Data sent successfully to receiver (UDP datagram sent).
+
+--- RECEIVER TERMINAL ---
+=============== CRC RECEIVER ===============
+
+Waiting for sender on UDP port 9101...
+Received Codeword : 0011001110
+Generator Key     : 1101
+Codeword Length   : 10 bits
+
+---------- MODULO-2 DIVISION ----------
+
+XOR at Position 2 (zero-based):
+Before XOR : 0011001110
+After XOR  : 0000011110
+
+XOR at Position 5 (zero-based):
+Before XOR : 0000011110
+After XOR  : 0000000100
+
+---------------------------------------
+Received Remainder : 100
+
+Result             : ERROR DETECTED
+Status             : DATA REJECTED
+CRC cannot locate or correct the erroneous bit in this implementation.
+
+=================================================================
+
+INPUTS: 01011001, 1101, n
+
+--- SENDER TERMINAL ---
+=============== CRC SENDER ===============
+
+Enter data bits (7 or 8 bits): 01011001
+Enter generator key: 1101
+
+Original Data        : 01011001
+Data Length          : 8 bits
+Generator Key        : 1101
+Generator Length     : 4 bits
+Generator Degree     : 3
+
+Appending 3 zeros...
+Extended Data        : 01011001000
+
+---------- MODULO-2 DIVISION ----------
+
+XOR at Position 1 (zero-based):
+Before XOR : 01011001000
+After XOR  : 00110001000
+
+XOR at Position 2 (zero-based):
+Before XOR : 00110001000
+After XOR  : 00000101000
+
+XOR at Position 5 (zero-based):
+Before XOR : 00000101000
+After XOR  : 00000011100
+
+XOR at Position 6 (zero-based):
+Before XOR : 00000011100
+After XOR  : 00000000110
+
+---------------------------------------
+
+CRC Remainder        : 110
+Original Data        : 01011001
+Generated Codeword   : 01011001110
+Codeword Length      : 11 bits
+
+Manipulate bit? (y/n): n
+Bit Manipulation     : No
+Transmitted Codeword : 01011001110
+
+Data sent successfully to receiver (UDP datagram sent).
+
+--- RECEIVER TERMINAL ---
+=============== CRC RECEIVER ===============
+
+Waiting for sender on UDP port 9101...
+Received Codeword : 01011001110
+Generator Key     : 1101
+Codeword Length   : 11 bits
+
+---------- MODULO-2 DIVISION ----------
+
+XOR at Position 1 (zero-based):
+Before XOR : 01011001110
+After XOR  : 00110001110
+
+XOR at Position 2 (zero-based):
+Before XOR : 00110001110
+After XOR  : 00000101110
+
+XOR at Position 5 (zero-based):
+Before XOR : 00000101110
+After XOR  : 00000011010
+
+XOR at Position 6 (zero-based):
+Before XOR : 00000011010
+After XOR  : 00000000000
+
+---------------------------------------
+Received Remainder : 000
+
+Result             : NO ERROR DETECTED
+Status             : DATA ACCEPTED
+Recovered Data     : 01011001
+ASCII Character    : Y
+Decimal Value      : 89

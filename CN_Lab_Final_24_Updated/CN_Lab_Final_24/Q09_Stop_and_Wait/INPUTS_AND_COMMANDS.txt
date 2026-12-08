@@ -1,0 +1,24 @@
+Compile both in this directory:
+  gcc receiver.c -o r
+  gcc sender.c -o s
+Start receiver first. Restart both between examples.
+
+Noiseless
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+0
+4
+2 3
+0
+10
+
+Noisy ARQ
+Terminal 1: ./r 
+Terminal 2: ./s 
+Type in Terminal 2:
+1
+4
+2 3
+2
+10

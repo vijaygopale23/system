@@ -1,0 +1,1946 @@
+CN LAB — actual localhost runs, not a transcript of typed keystrokes (stdin piped).
+See each case for input separately.
+
+
+Q01 — Actual exam is terminal commands (illustrative expected result, not tested here)
+traceroute 127.0.0.1: local hop and round-trip measurements
+tracepath 127.0.0.1: local path and MTU
+mtr -r -c 3 127.0.0.1: latency/loss summary
+sudo iftop -i lo: current loopback bandwidth
+netstat -tuln: local TCP/UDP listening ports
+sudo tcpdump -i lo -c 2: two local captured packets; generate own traffic
+ssh student@localhost: login if SSH server and valid account exist
+nmap 127.0.0.1: local open ports
+sudo iptables -L: firewall chains/rules
+sudo nft list ruleset: configured firewall ruleset
+Actual output depends on installed tools, permissions and network configuration.
+
+Q01 — Optional UDP demo
+Sender command: ./s 
+Sender typed input:
+(none)
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Sending UDP test message
+
+--- RECEIVER ---
+Waiting for sender...
+Received: Hello from UDP
+
+Exit codes: sender 0, receiver 0
+
+Q02 — TCP Hello
+Sender command: ./s 
+Sender typed input:
+Hello
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Connected to server.
+Enter message: Message sent: Hello
+
+--- RECEIVER ---
+Waiting for sender...
+Message received: Hello
+
+Exit codes: sender 0, receiver 0
+
+Q02 — UDP Hello
+Sender command: ./s 
+Sender typed input:
+Hello
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter message: Message sent: Hello
+
+--- RECEIVER ---
+Waiting for sender...
+Message received: Hello
+
+Exit codes: sender 0, receiver 0
+
+Q03 — Screenshot (ambiguous generator)
+Sender command: ./s 
+Sender typed input:
+10011010
+1001
+y
+3
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== CRC SENDER =====
+Enter data bits (7/8/16): Enter generator key: Original data: 10011010
+Generator key: 1001
+Extended data: 10011010000
+
+--- MODULO-2 DIVISION ---
+XOR at 0: 10011010000 -> 00001010000
+XOR at 4: 00001010000 -> 00000011000
+XOR at 6: 00000011000 -> 00000001010
+XOR at 7: 00000001010 -> 00000000011
+CRC remainder: 011
+Codeword: 10011010011
+Codeword length: 11 bits
+Manipulate bit? (y/n): Bit position from left: Bit 3: 0 -> 1
+Transmitted codeword: 10111010011
+UDP datagram sent
+
+--- RECEIVER ---
+===== CRC RECEIVER =====
+Waiting on UDP port 9101...
+Received codeword: 10111010011
+Generator key: 1001
+
+--- MODULO-2 DIVISION ---
+XOR at 0: 10111010011 -> 00101010011
+XOR at 2: 00101010011 -> 00001110011
+XOR at 4: 00001110011 -> 00000111011
+XOR at 5: 00000111011 -> 00000011111
+XOR at 6: 00000011111 -> 00000001101
+XOR at 7: 00000001101 -> 00000000100
+Received remainder: 100
+ERROR DETECTED
+DATA REJECTED: no unique correction
+
+Exit codes: sender 0, receiver 0
+
+Q03 — 16-bit correction
+Sender command: ./s 
+Sender typed input:
+0100000101000010
+100000111
+y
+5
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== CRC SENDER =====
+Enter data bits (7/8/16): Enter generator key: Original data: 0100000101000010
+Generator key: 100000111
+Extended data: 010000010100001000000000
+
+--- MODULO-2 DIVISION ---
+XOR at 1: 010000010100001000000000 -> 000000001000001000000000
+XOR at 8: 000000001000001000000000 -> 000000000000000110000000
+XOR at 15: 000000000000000110000000 -> 000000000000000010000111
+CRC remainder: 10000111
+Codeword: 010000010100001010000111
+Codeword length: 24 bits
+Manipulate bit? (y/n): Bit position from left: Bit 5: 0 -> 1
+Transmitted codeword: 010010010100001010000111
+UDP datagram sent
+
+--- RECEIVER ---
+===== CRC RECEIVER =====
+Waiting on UDP port 9101...
+Received codeword: 010010010100001010000111
+Generator key: 100000111
+
+--- MODULO-2 DIVISION ---
+XOR at 1: 010010010100001010000111 -> 000010001000001010000111
+XOR at 4: 000010001000001010000111 -> 000000001011101010000111
+XOR at 8: 000000001011101010000111 -> 000000000011100100000111
+XOR at 10: 000000000011100100000111 -> 000000000001100111100111
+XOR at 11: 000000000001100111100111 -> 000000000000100110010111
+XOR at 12: 000000000000100110010111 -> 000000000000000110101111
+XOR at 15: 000000000000000110101111 -> 000000000000000010101000
+Received remainder: 10101000
+ERROR DETECTED
+Corrected bit: 5
+Corrected codeword: 010000010100001010000111
+New remainder: 00000000
+DATA ACCEPTED
+Original data: 0100000101000010
+ASCII message: AB
+
+Exit codes: sender 0, receiver 0
+
+Q03 — 16-bit no error
+Sender command: ./s 
+Sender typed input:
+0100000101000010
+100000111
+n
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== CRC SENDER =====
+Enter data bits (7/8/16): Enter generator key: Original data: 0100000101000010
+Generator key: 100000111
+Extended data: 010000010100001000000000
+
+--- MODULO-2 DIVISION ---
+XOR at 1: 010000010100001000000000 -> 000000001000001000000000
+XOR at 8: 000000001000001000000000 -> 000000000000000110000000
+XOR at 15: 000000000000000110000000 -> 000000000000000010000111
+CRC remainder: 10000111
+Codeword: 010000010100001010000111
+Codeword length: 24 bits
+Manipulate bit? (y/n): Transmitted codeword: 010000010100001010000111
+UDP datagram sent
+
+--- RECEIVER ---
+===== CRC RECEIVER =====
+Waiting on UDP port 9101...
+Received codeword: 010000010100001010000111
+Generator key: 100000111
+
+--- MODULO-2 DIVISION ---
+XOR at 1: 010000010100001010000111 -> 000000001000001010000111
+XOR at 8: 000000001000001010000111 -> 000000000000000100000111
+XOR at 15: 000000000000000100000111 -> 000000000000000000000000
+Received remainder: 00000000
+NO ERROR
+DATA ACCEPTED
+Original data: 0100000101000010
+ASCII message: AB
+
+Exit codes: sender 0, receiver 0
+
+Q04 — Screenshot
+Sender command: ./s 
+Sender typed input:
+10010110
+e
+y
+5
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== HAMMING SENDER =====
+Enter data bits (7/8/16): Choose parity (e/o): Original data: 10010110
+Parity bits: 4
+Code length: 12
+Parity type: Even
+Position:  12  11  10   9   8   7   6   5   4   3   2   1
+Data:       1   0   0   1  P8    0   1   1  P4    0  P2   P1 
+
+--- PARITY CALCULATION ---
+P1 checks: 1 3 5 7 9 11
+P1 = 0
+P2 checks: 2 3 6 7 10 11
+P2 = 1
+P4 checks: 4 5 6 7 12
+P4 = 1
+P8 checks: 8 9 10 11 12
+P8 = 0
+Generated codeword: 100100111010
+Manipulate bit? (y/n): Bit position from right: Bit 5: 1 -> 0
+Transmitted codeword: 100100101010
+UDP datagram sent
+
+--- RECEIVER ---
+===== HAMMING RECEIVER =====
+Waiting for sender...
+Received codeword: 100100101010
+Parity: Even
+
+--- PARITY VERIFICATION ---
+P1 check = 1 (Failed)
+P2 check = 0 (Passed)
+P4 check = 1 (Failed)
+P8 check = 0 (Passed)
+Syndrome: 0101
+Error position: 5
+ERROR DETECTED
+Bit 5: 0 -> 1
+Corrected codeword: 100100111010
+
+Rechecking parity...
+P1 check = 0 (Passed)
+P2 check = 0 (Passed)
+P4 check = 0 (Passed)
+P8 check = 0 (Passed)
+Syndrome: 0000
+Error position: 0
+ERROR CORRECTED
+Recovered data: 10010110
+Decimal: 150, ASCII: Outside standard ASCII range
+DATA ACCEPTED (single-error model)
+
+Exit codes: sender 0, receiver 0
+
+Q04 — 16-bit correction
+Sender command: ./s 
+Sender typed input:
+0100000101000010
+e
+y
+4
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== HAMMING SENDER =====
+Enter data bits (7/8/16): Choose parity (e/o): Original data: 0100000101000010
+Parity bits: 5
+Code length: 21
+Parity type: Even
+Position:  21  20  19  18  17  16  15  14  13  12  11  10   9   8   7   6   5   4   3   2   1
+Data:       0   1   0   0   0  P16   0   0   1   0   1   0   0  P8    0   0   1  P4    0  P2   P1 
+
+--- PARITY CALCULATION ---
+P1 checks: 1 3 5 7 9 11 13 15 17 19 21
+P1 = 1
+P2 checks: 2 3 6 7 10 11 14 15 18 19
+P2 = 1
+P4 checks: 4 5 6 7 12 13 14 15 20 21
+P4 = 1
+P8 checks: 8 9 10 11 12 13 14 15
+P8 = 0
+P16 checks: 16 17 18 19 20 21
+P16 = 1
+Generated codeword: 010001001010000011011
+Manipulate bit? (y/n): Bit position from right: Bit 4: 1 -> 0
+Transmitted codeword: 010001001010000010011
+UDP datagram sent
+
+--- RECEIVER ---
+===== HAMMING RECEIVER =====
+Waiting for sender...
+Received codeword: 010001001010000010011
+Parity: Even
+
+--- PARITY VERIFICATION ---
+P1 check = 0 (Passed)
+P2 check = 0 (Passed)
+P4 check = 1 (Failed)
+P8 check = 0 (Passed)
+P16 check = 0 (Passed)
+Syndrome: 00100
+Error position: 4
+ERROR DETECTED
+Bit 4: 0 -> 1
+Corrected codeword: 010001001010000011011
+
+Rechecking parity...
+P1 check = 0 (Passed)
+P2 check = 0 (Passed)
+P4 check = 0 (Passed)
+P8 check = 0 (Passed)
+P16 check = 0 (Passed)
+Syndrome: 00000
+Error position: 0
+ERROR CORRECTED
+Recovered data: 0100000101000010
+Decimal: 65, ASCII: A
+Decimal: 66, ASCII: B
+DATA ACCEPTED (single-error model)
+
+Exit codes: sender 0, receiver 0
+
+Q04 — 16-bit odd parity, no error
+Sender command: ./s 
+Sender typed input:
+0100000101000010
+o
+n
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== HAMMING SENDER =====
+Enter data bits (7/8/16): Choose parity (e/o): Original data: 0100000101000010
+Parity bits: 5
+Code length: 21
+Parity type: Odd
+Position:  21  20  19  18  17  16  15  14  13  12  11  10   9   8   7   6   5   4   3   2   1
+Data:       0   1   0   0   0  P16   0   0   1   0   1   0   0  P8    0   0   1  P4    0  P2   P1 
+
+--- PARITY CALCULATION ---
+P1 checks: 1 3 5 7 9 11 13 15 17 19 21
+P1 = 0
+P2 checks: 2 3 6 7 10 11 14 15 18 19
+P2 = 0
+P4 checks: 4 5 6 7 12 13 14 15 20 21
+P4 = 0
+P8 checks: 8 9 10 11 12 13 14 15
+P8 = 1
+P16 checks: 16 17 18 19 20 21
+P16 = 0
+Generated codeword: 010000001010010010000
+Manipulate bit? (y/n): Transmitted codeword: 010000001010010010000
+UDP datagram sent
+
+--- RECEIVER ---
+===== HAMMING RECEIVER =====
+Waiting for sender...
+Received codeword: 010000001010010010000
+Parity: Odd
+
+--- PARITY VERIFICATION ---
+P1 check = 0 (Passed)
+P2 check = 0 (Passed)
+P4 check = 0 (Passed)
+P8 check = 0 (Passed)
+P16 check = 0 (Passed)
+Syndrome: 00000
+Error position: 0
+NO ERROR
+Recovered data: 0100000101000010
+Decimal: 65, ASCII: A
+Decimal: 66, ASCII: B
+DATA ACCEPTED (single-error model)
+
+Exit codes: sender 0, receiver 0
+
+Q05 — One loss
+Sender command: ./s 
+Sender typed input:
+5 3
+2 3
+2
+2
+14
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== GO BACK N SENDER =====
+Enter frames, window size: Enter Tt and Tp (ms): Frame to lose (0 for none): Enter sequence bits: Enter timeout (ms): RTT (2Tp): 6 ms; ACK cycle (Tt+2Tp): 8 ms
+Frame 1 (Seq 0) sent at 0 ms
+Frame 2 (Seq 1) sent at 2 ms (LOST)
+Frame 3 (Seq 2) sent at 4 ms
+Window [1-3], timer expires at 14 ms
+ACK 1 at 8 ms
+Sender elapsed time: 8 ms
+
+Frame 4 (Seq 3) sent at 8 ms
+Window [2-4], timer expires at 22 ms
+ACK 1 at 12 ms
+Sender elapsed time: 12 ms
+
+Window [2-4], timer expires at 22 ms
+ACK 1 at 16 ms
+Sender elapsed time: 16 ms
+
+Window [2-4], timer expires at 22 ms
+TIMEOUT at 22 ms: Go back to frame 2
+Sender elapsed time: 22 ms
+
+Frame 2 (Seq 1) sent at 22 ms
+Frame 3 (Seq 2) sent at 24 ms
+Frame 4 (Seq 3) sent at 26 ms
+Window [2-4], timer expires at 36 ms
+ACK 2 at 30 ms
+Sender elapsed time: 30 ms
+
+Frame 5 (Seq 0) sent at 30 ms
+Window [3-5], timer expires at 44 ms
+ACK 3 at 32 ms
+Sender elapsed time: 32 ms
+
+Window [4-5], timer expires at 46 ms
+ACK 4 at 34 ms
+Sender elapsed time: 34 ms
+
+Window [5-5], timer expires at 48 ms
+ACK 5 at 38 ms
+Sender elapsed time: 38 ms
+
+All frames acknowledged
+Total transmissions: 8
+Retransmissions: 3
+Total sender time: 38 ms
+Useful link utilization: 26.32%
+
+--- RECEIVER ---
+===== GO BACK N RECEIVER =====
+Waiting for sender...
+Window [1], frame 1 at 5 ms: ACCEPTED
+ACK 1 sent at 5 ms
+Receiver elapsed time: 5 ms
+
+Window [2], frame 3 at 9 ms: DISCARDED
+ACK 1 sent at 9 ms
+Receiver elapsed time: 9 ms
+
+Window [2], frame 4 at 13 ms: DISCARDED
+ACK 1 sent at 13 ms
+Receiver elapsed time: 13 ms
+
+Window [2], frame 2 at 27 ms: ACCEPTED
+ACK 2 sent at 27 ms
+Receiver elapsed time: 27 ms
+
+Window [3], frame 3 at 29 ms: ACCEPTED
+ACK 3 sent at 29 ms
+Receiver elapsed time: 29 ms
+
+Window [4], frame 4 at 31 ms: ACCEPTED
+ACK 4 sent at 31 ms
+Receiver elapsed time: 31 ms
+
+Window [5], frame 5 at 35 ms: ACCEPTED
+ACK 5 sent at 35 ms
+Receiver elapsed time: 35 ms
+
+All frames received
+Received: 5
+Discarded: 2
+Total receiver time: 35 ms
+
+Exit codes: sender 0, receiver 0
+
+Q05 — No loss
+Sender command: ./s 
+Sender typed input:
+5 3
+2 3
+0
+2
+14
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== GO BACK N SENDER =====
+Enter frames, window size: Enter Tt and Tp (ms): Frame to lose (0 for none): Enter sequence bits: Enter timeout (ms): RTT (2Tp): 6 ms; ACK cycle (Tt+2Tp): 8 ms
+Frame 1 (Seq 0) sent at 0 ms
+Frame 2 (Seq 1) sent at 2 ms
+Frame 3 (Seq 2) sent at 4 ms
+Window [1-3], timer expires at 14 ms
+ACK 1 at 8 ms
+Sender elapsed time: 8 ms
+
+Frame 4 (Seq 3) sent at 8 ms
+Window [2-4], timer expires at 22 ms
+ACK 2 at 10 ms
+Sender elapsed time: 10 ms
+
+Frame 5 (Seq 0) sent at 10 ms
+Window [3-5], timer expires at 24 ms
+ACK 3 at 12 ms
+Sender elapsed time: 12 ms
+
+Window [4-5], timer expires at 26 ms
+ACK 4 at 16 ms
+Sender elapsed time: 16 ms
+
+Window [5-5], timer expires at 30 ms
+ACK 5 at 18 ms
+Sender elapsed time: 18 ms
+
+All frames acknowledged
+Total transmissions: 5
+Retransmissions: 0
+Total sender time: 18 ms
+Useful link utilization: 55.56%
+
+--- RECEIVER ---
+===== GO BACK N RECEIVER =====
+Waiting for sender...
+Window [1], frame 1 at 5 ms: ACCEPTED
+ACK 1 sent at 5 ms
+Receiver elapsed time: 5 ms
+
+Window [2], frame 2 at 7 ms: ACCEPTED
+ACK 2 sent at 7 ms
+Receiver elapsed time: 7 ms
+
+Window [3], frame 3 at 9 ms: ACCEPTED
+ACK 3 sent at 9 ms
+Receiver elapsed time: 9 ms
+
+Window [4], frame 4 at 13 ms: ACCEPTED
+ACK 4 sent at 13 ms
+Receiver elapsed time: 13 ms
+
+Window [5], frame 5 at 15 ms: ACCEPTED
+ACK 5 sent at 15 ms
+Receiver elapsed time: 15 ms
+
+All frames received
+Received: 5
+Discarded: 0
+Total receiver time: 15 ms
+
+Exit codes: sender 0, receiver 0
+
+Q06 — Bidirectional, one loss then no loss
+Sender command: ./s 
+Sender typed input:
+5 3
+2 3
+2
+3
+14
+
+Receiver command: ./r 
+Receiver typed input:
+5 3
+2 3
+0
+3
+14
+
+--- SENDER ---
+Enter frames, window size: Enter Tt and Tp (ms): Frame to lose (0 for none): Enter sequence bits: Enter timeout (ms): RTT (2Tp): 6 ms; ACK cycle (Tt+2Tp): 8 ms
+Frame 1 (Seq 0) sent at 0 ms, timer expires 14 ms
+Frame 2 (Seq 1) sent at 2 ms, timer expires 16 ms (LOST)
+Frame 3 (Seq 2) sent at 4 ms, timer expires 18 ms
+Sender window [1-3], elapsed 0 ms; active timers: P1=14 P2=16 P3=18
+ACK 1 at 8 ms; timer stopped
+Frame 4 (Seq 3) sent at 8 ms, timer expires 22 ms
+Sender window [2-4], elapsed 8 ms; active timers: P2=16 P3=18 P4=22
+ACK 3 at 12 ms; timer stopped
+Sender window [2-4], elapsed 12 ms; active timers: P2=16 P4=22
+ACK 4 at 16 ms; timer stopped
+Sender window [2-4], elapsed 16 ms; active timers: P2=16
+TIMEOUT 16 ms: retransmit ONLY frame 2 at 16 ms
+New timer P2: 30 ms
+Sender window [2-4], elapsed 16 ms; active timers: P2=30
+ACK 2 at 24 ms; timer stopped
+Frame 5 (Seq 4) sent at 24 ms, timer expires 38 ms
+Sender window [5-5], elapsed 24 ms; active timers: P5=38
+ACK 5 at 32 ms; timer stopped
+Total transmissions: 6
+Retransmissions: 1
+Total sender time: 32 ms
+Useful link utilization: 31.25%
+Waiting for peer...
+Receiver window [1-3]: frame 1 at 5 ms ACCEPTED
+Delivered frame 1
+ACK 1 sent, receiver elapsed 5 ms
+Receiver window [2-4]: frame 2 at 7 ms ACCEPTED
+Delivered frame 2
+ACK 2 sent, receiver elapsed 7 ms
+Receiver window [3-5]: frame 3 at 9 ms ACCEPTED
+Delivered frame 3
+ACK 3 sent, receiver elapsed 9 ms
+Receiver window [4-5]: frame 4 at 13 ms ACCEPTED
+Delivered frame 4
+ACK 4 sent, receiver elapsed 13 ms
+Receiver window [5-5]: frame 5 at 15 ms ACCEPTED
+Delivered frame 5
+ACK 5 sent, receiver elapsed 15 ms
+Total receiver time: 15 ms
+
+--- RECEIVER ---
+Waiting for peer...
+Receiver window [1-3]: frame 1 at 5 ms ACCEPTED
+Delivered frame 1
+ACK 1 sent, receiver elapsed 5 ms
+Receiver window [2-4]: frame 3 at 9 ms BUFFERED
+ACK 3 sent, receiver elapsed 9 ms
+Receiver window [2-4]: frame 4 at 13 ms BUFFERED
+ACK 4 sent, receiver elapsed 13 ms
+Receiver window [2-4]: frame 2 at 21 ms ACCEPTED
+Delivered frame 2
+Delivered frame 3
+Delivered frame 4
+ACK 2 sent, receiver elapsed 21 ms
+Receiver window [5-5]: frame 5 at 29 ms ACCEPTED
+Delivered frame 5
+ACK 5 sent, receiver elapsed 29 ms
+Total receiver time: 29 ms
+Enter frames, window size: Enter Tt and Tp (ms): Frame to lose (0 for none): Enter sequence bits: Enter timeout (ms): RTT (2Tp): 6 ms; ACK cycle (Tt+2Tp): 8 ms
+Frame 1 (Seq 0) sent at 0 ms, timer expires 14 ms
+Frame 2 (Seq 1) sent at 2 ms, timer expires 16 ms
+Frame 3 (Seq 2) sent at 4 ms, timer expires 18 ms
+Sender window [1-3], elapsed 0 ms; active timers: P1=14 P2=16 P3=18
+ACK 1 at 8 ms; timer stopped
+Frame 4 (Seq 3) sent at 8 ms, timer expires 22 ms
+Sender window [2-4], elapsed 8 ms; active timers: P2=16 P3=18 P4=22
+ACK 2 at 10 ms; timer stopped
+Frame 5 (Seq 4) sent at 10 ms, timer expires 24 ms
+Sender window [3-5], elapsed 10 ms; active timers: P3=18 P4=22 P5=24
+ACK 3 at 12 ms; timer stopped
+Sender window [4-5], elapsed 12 ms; active timers: P4=22 P5=24
+ACK 4 at 16 ms; timer stopped
+Sender window [5-5], elapsed 16 ms; active timers: P5=24
+ACK 5 at 18 ms; timer stopped
+Total transmissions: 5
+Retransmissions: 0
+Total sender time: 18 ms
+Useful link utilization: 55.56%
+
+Exit codes: sender 0, receiver 0
+
+Q06 — Wide window: all frames sent before repair
+Sender command: ./s 
+Sender typed input:
+5 5
+2 3
+2
+4
+18
+
+Receiver command: ./r 
+Receiver typed input:
+5 5
+2 3
+0
+4
+18
+
+--- SENDER ---
+Enter frames, window size: Enter Tt and Tp (ms): Frame to lose (0 for none): Enter sequence bits: Enter timeout (ms): RTT (2Tp): 6 ms; ACK cycle (Tt+2Tp): 8 ms
+Frame 1 (Seq 0) sent at 0 ms, timer expires 18 ms
+Frame 2 (Seq 1) sent at 2 ms, timer expires 20 ms (LOST)
+Frame 3 (Seq 2) sent at 4 ms, timer expires 22 ms
+Frame 4 (Seq 3) sent at 6 ms, timer expires 24 ms
+Frame 5 (Seq 4) sent at 8 ms, timer expires 26 ms
+Sender window [1-5], elapsed 0 ms; active timers: P1=18 P2=20 P3=22 P4=24 P5=26
+ACK 1 at 8 ms; timer stopped
+Sender window [2-5], elapsed 8 ms; active timers: P2=20 P3=22 P4=24 P5=26
+ACK 3 at 12 ms; timer stopped
+Sender window [2-5], elapsed 12 ms; active timers: P2=20 P4=24 P5=26
+ACK 4 at 14 ms; timer stopped
+Sender window [2-5], elapsed 14 ms; active timers: P2=20 P5=26
+ACK 5 at 16 ms; timer stopped
+Sender window [2-5], elapsed 16 ms; active timers: P2=20
+TIMEOUT 20 ms: retransmit ONLY frame 2 at 20 ms
+New timer P2: 38 ms
+Sender window [2-5], elapsed 20 ms; active timers: P2=38
+ACK 2 at 28 ms; timer stopped
+Total transmissions: 6
+Retransmissions: 1
+Total sender time: 28 ms
+Useful link utilization: 35.71%
+Waiting for peer...
+Receiver window [1-5]: frame 1 at 5 ms ACCEPTED
+Delivered frame 1
+ACK 1 sent, receiver elapsed 5 ms
+Receiver window [2-5]: frame 2 at 7 ms ACCEPTED
+Delivered frame 2
+ACK 2 sent, receiver elapsed 7 ms
+Receiver window [3-5]: frame 3 at 9 ms ACCEPTED
+Delivered frame 3
+ACK 3 sent, receiver elapsed 9 ms
+Receiver window [4-5]: frame 4 at 11 ms ACCEPTED
+Delivered frame 4
+ACK 4 sent, receiver elapsed 11 ms
+Receiver window [5-5]: frame 5 at 13 ms ACCEPTED
+Delivered frame 5
+ACK 5 sent, receiver elapsed 13 ms
+Total receiver time: 13 ms
+
+--- RECEIVER ---
+Waiting for peer...
+Receiver window [1-5]: frame 1 at 5 ms ACCEPTED
+Delivered frame 1
+ACK 1 sent, receiver elapsed 5 ms
+Receiver window [2-5]: frame 3 at 9 ms BUFFERED
+ACK 3 sent, receiver elapsed 9 ms
+Receiver window [2-5]: frame 4 at 11 ms BUFFERED
+ACK 4 sent, receiver elapsed 11 ms
+Receiver window [2-5]: frame 5 at 13 ms BUFFERED
+ACK 5 sent, receiver elapsed 13 ms
+Receiver window [2-5]: frame 2 at 25 ms ACCEPTED
+Delivered frame 2
+Delivered frame 3
+Delivered frame 4
+Delivered frame 5
+ACK 2 sent, receiver elapsed 25 ms
+Total receiver time: 25 ms
+Enter frames, window size: Enter Tt and Tp (ms): Frame to lose (0 for none): Enter sequence bits: Enter timeout (ms): RTT (2Tp): 6 ms; ACK cycle (Tt+2Tp): 8 ms
+Frame 1 (Seq 0) sent at 0 ms, timer expires 18 ms
+Frame 2 (Seq 1) sent at 2 ms, timer expires 20 ms
+Frame 3 (Seq 2) sent at 4 ms, timer expires 22 ms
+Frame 4 (Seq 3) sent at 6 ms, timer expires 24 ms
+Frame 5 (Seq 4) sent at 8 ms, timer expires 26 ms
+Sender window [1-5], elapsed 0 ms; active timers: P1=18 P2=20 P3=22 P4=24 P5=26
+ACK 1 at 8 ms; timer stopped
+Sender window [2-5], elapsed 8 ms; active timers: P2=20 P3=22 P4=24 P5=26
+ACK 2 at 10 ms; timer stopped
+Sender window [3-5], elapsed 10 ms; active timers: P3=22 P4=24 P5=26
+ACK 3 at 12 ms; timer stopped
+Sender window [4-5], elapsed 12 ms; active timers: P4=24 P5=26
+ACK 4 at 14 ms; timer stopped
+Sender window [5-5], elapsed 14 ms; active timers: P5=26
+ACK 5 at 16 ms; timer stopped
+Total transmissions: 5
+Retransmissions: 0
+Total sender time: 16 ms
+Useful link utilization: 62.50%
+
+Exit codes: sender 0, receiver 0
+
+Q07 — Screenshot
+Sender command: ./s 
+Sender typed input:
+101101
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter binary data: FHSS Transmission
+Original Data: 101101
+Pseudorandom Hop Sequence:
+Hop 1 -> 100 -> 600 kHz
+Hop 2 -> 001 -> 300 kHz
+Hop 3 -> 101 -> 700 kHz
+Hop 4 -> 111 -> 900 kHz
+Hop 5 -> 010 -> 400 kHz
+Hop 6 -> 011 -> 500 kHz
+Hop 7 -> 000 -> 200 kHz
+Hop 8 -> 110 -> 800 kHz
+Hop 1 | Data = 1 | Hop Code = 100 | Frequency = 600 kHz
+Hop 2 | Data = 0 | Hop Code = 001 | Frequency = 300 kHz
+Hop 3 | Data = 1 | Hop Code = 101 | Frequency = 700 kHz
+Hop 4 | Data = 1 | Hop Code = 111 | Frequency = 900 kHz
+Hop 5 | Data = 0 | Hop Code = 010 | Frequency = 400 kHz
+Hop 6 | Data = 1 | Hop Code = 011 | Frequency = 500 kHz
+All data transmitted successfully.
+
+--- RECEIVER ---
+FHSS Receiver Hop Sequence:
+Hop 1 -> 100 -> 600 kHz
+Hop 2 -> 001 -> 300 kHz
+Hop 3 -> 101 -> 700 kHz
+Hop 4 -> 111 -> 900 kHz
+Hop 5 -> 010 -> 400 kHz
+Hop 6 -> 011 -> 500 kHz
+Hop 7 -> 000 -> 200 kHz
+Hop 8 -> 110 -> 800 kHz
+Waiting for transmission...
+Hop 1 | Data = 1 | Hop Code = 100 | Frequency = 600 kHz | Accepted
+Hop 2 | Data = 0 | Hop Code = 001 | Frequency = 300 kHz | Accepted
+Hop 3 | Data = 1 | Hop Code = 101 | Frequency = 700 kHz | Accepted
+Hop 4 | Data = 1 | Hop Code = 111 | Frequency = 900 kHz | Accepted
+Hop 5 | Data = 0 | Hop Code = 010 | Frequency = 400 kHz | Accepted
+Hop 6 | Data = 1 | Hop Code = 011 | Frequency = 500 kHz | Accepted
+END packet received.
+Recovered Original Data: 101101
+
+Exit codes: sender 0, receiver 0
+
+Q08 — Screenshot
+Sender command: ./s 
+Sender typed input:
+1010
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter binary data: Spreading Code: 10110111000
+Spreading Process:
+1 -> 10110111000
+0 -> 01001000111
+1 -> 10110111000
+0 -> 01001000111
+Final Spread Data: 10110111000010010001111011011100001001000111
+Complete spread data sent to receiver.
+
+--- RECEIVER ---
+Waiting for sender...
+Received Spread Data: 10110111000010010001111011011100001001000111
+Despreading Process:
+Received bits: 10110111000
+XOR Result: 00000000000
+Recovered Bit: 1
+Received bits: 01001000111
+XOR Result: 11111111111
+Recovered Bit: 0
+Received bits: 10110111000
+XOR Result: 00000000000
+Recovered Bit: 1
+Received bits: 01001000111
+XOR Result: 11111111111
+Recovered Bit: 0
+Recovered Original Data: 1010
+
+Exit codes: sender 0, receiver 0
+
+Q09 — Noiseless
+Sender command: ./s 
+Sender typed input:
+0
+4
+2 3
+0
+10
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Mode (0=Stop & Wait, 1=ARQ): Enter number of frames: Enter Tt and Tp (ms): Frame to lose (0 for none): Enter timeout (ms): Sender window size: 1; Receiver window size: 1
+RTT (2Tp): 6 ms; ACK cycle (Tt+2Tp): 8 ms
+Window [1]: frame 1 (seq 0) at 0 ms; timer 10 ms
+ACK 0 at 8 ms; timer stopped; sender elapsed 8 ms
+Window [2]: frame 2 (seq 1) at 8 ms; timer 18 ms
+ACK 1 at 16 ms; timer stopped; sender elapsed 16 ms
+Window [3]: frame 3 (seq 0) at 16 ms; timer 26 ms
+ACK 0 at 24 ms; timer stopped; sender elapsed 24 ms
+Window [4]: frame 4 (seq 1) at 24 ms; timer 34 ms
+ACK 1 at 32 ms; timer stopped; sender elapsed 32 ms
+Total transmissions: 4
+Total sender time: 32 ms
+
+--- RECEIVER ---
+Waiting for sender...
+Receiver window [1]: frame 1 (seq 0) at 5 ms ACCEPTED
+ACK 0 sent; receiver elapsed 5 ms
+Receiver window [2]: frame 2 (seq 1) at 13 ms ACCEPTED
+ACK 1 sent; receiver elapsed 13 ms
+Receiver window [3]: frame 3 (seq 0) at 21 ms ACCEPTED
+ACK 0 sent; receiver elapsed 21 ms
+Receiver window [4]: frame 4 (seq 1) at 29 ms ACCEPTED
+ACK 1 sent; receiver elapsed 29 ms
+Total receiver time: 29 ms
+
+Exit codes: sender 0, receiver 0
+
+Q09 — Noisy ARQ
+Sender command: ./s 
+Sender typed input:
+1
+4
+2 3
+2
+10
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Mode (0=Stop & Wait, 1=ARQ): Enter number of frames: Enter Tt and Tp (ms): Frame to lose (0 for none): Enter timeout (ms): Sender window size: 1; Receiver window size: 1
+RTT (2Tp): 6 ms; ACK cycle (Tt+2Tp): 8 ms
+Window [1]: frame 1 (seq 0) at 0 ms; timer 10 ms
+ACK 0 at 8 ms; timer stopped; sender elapsed 8 ms
+Window [2]: frame 2 (seq 1) at 8 ms; timer 18 ms
+Frame LOST
+TIMEOUT at 18 ms
+Retransmitting same frame
+Window [2]: frame 2 (seq 1) at 18 ms; timer 28 ms
+ACK 1 at 26 ms; timer stopped; sender elapsed 26 ms
+Window [3]: frame 3 (seq 0) at 26 ms; timer 36 ms
+ACK 0 at 34 ms; timer stopped; sender elapsed 34 ms
+Window [4]: frame 4 (seq 1) at 34 ms; timer 44 ms
+ACK 1 at 42 ms; timer stopped; sender elapsed 42 ms
+Total transmissions: 5
+Total sender time: 42 ms
+
+--- RECEIVER ---
+Waiting for sender...
+Receiver window [1]: frame 1 (seq 0) at 5 ms ACCEPTED
+ACK 0 sent; receiver elapsed 5 ms
+Receiver window [2]: frame 2 (seq 1) at 23 ms ACCEPTED
+ACK 1 sent; receiver elapsed 23 ms
+Receiver window [3]: frame 3 (seq 0) at 31 ms ACCEPTED
+ACK 0 sent; receiver elapsed 31 ms
+Receiver window [4]: frame 4 (seq 1) at 39 ms ACCEPTED
+ACK 1 sent; receiver elapsed 39 ms
+Total receiver time: 39 ms
+
+Exit codes: sender 0, receiver 0
+
+Q10 — Noiseless
+Sender command: ./s 
+Sender typed input:
+1
+1
+4
+2 3
+0
+10
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter sender window size (1): Enter sequence bits (1): Enter number of frames: Enter Tt and Tp (ms): Frame to lose (0 for none): Enter timeout (ms): Sender window size: 1; Receiver window size: 1
+RTT (2Tp): 6 ms; ACK cycle (Tt+2Tp): 8 ms
+Window [1]: frame 1 (seq 0) at 0 ms; timer 10 ms
+Transmitted: 1 0 0 0
+Outstanding: 1 0 0 0
+Acknowledge: 0 0 0 0
+ACK 0 at 8 ms; timer stopped; sender elapsed 8 ms
+Transmitted: 1 0 0 0
+Outstanding: 0 0 0 0
+Acknowledge: 1 0 0 0
+Window [2]: frame 2 (seq 1) at 8 ms; timer 18 ms
+Transmitted: 1 1 0 0
+Outstanding: 0 1 0 0
+Acknowledge: 1 0 0 0
+ACK 1 at 16 ms; timer stopped; sender elapsed 16 ms
+Transmitted: 1 1 0 0
+Outstanding: 0 0 0 0
+Acknowledge: 1 1 0 0
+Window [3]: frame 3 (seq 0) at 16 ms; timer 26 ms
+Transmitted: 1 1 1 0
+Outstanding: 0 0 1 0
+Acknowledge: 1 1 0 0
+ACK 0 at 24 ms; timer stopped; sender elapsed 24 ms
+Transmitted: 1 1 1 0
+Outstanding: 0 0 0 0
+Acknowledge: 1 1 1 0
+Window [4]: frame 4 (seq 1) at 24 ms; timer 34 ms
+Transmitted: 1 1 1 1
+Outstanding: 0 0 0 1
+Acknowledge: 1 1 1 0
+ACK 1 at 32 ms; timer stopped; sender elapsed 32 ms
+Transmitted: 1 1 1 1
+Outstanding: 0 0 0 0
+Acknowledge: 1 1 1 1
+Total transmissions: 4
+Total sender time: 32 ms
+
+--- RECEIVER ---
+Waiting for sender...
+Receiver window [1]: frame 1 (seq 0) at 5 ms ACCEPTED
+ACK 0 sent; receiver elapsed 5 ms
+Receiver window [2]: frame 2 (seq 1) at 13 ms ACCEPTED
+ACK 1 sent; receiver elapsed 13 ms
+Receiver window [3]: frame 3 (seq 0) at 21 ms ACCEPTED
+ACK 0 sent; receiver elapsed 21 ms
+Receiver window [4]: frame 4 (seq 1) at 29 ms ACCEPTED
+ACK 1 sent; receiver elapsed 29 ms
+Total receiver time: 29 ms
+
+Exit codes: sender 0, receiver 0
+
+Q10 — Single lost frame
+Sender command: ./s 
+Sender typed input:
+1
+1
+4
+2 3
+2
+10
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter sender window size (1): Enter sequence bits (1): Enter number of frames: Enter Tt and Tp (ms): Frame to lose (0 for none): Enter timeout (ms): Sender window size: 1; Receiver window size: 1
+RTT (2Tp): 6 ms; ACK cycle (Tt+2Tp): 8 ms
+Window [1]: frame 1 (seq 0) at 0 ms; timer 10 ms
+Transmitted: 1 0 0 0
+Outstanding: 1 0 0 0
+Acknowledge: 0 0 0 0
+ACK 0 at 8 ms; timer stopped; sender elapsed 8 ms
+Transmitted: 1 0 0 0
+Outstanding: 0 0 0 0
+Acknowledge: 1 0 0 0
+Window [2]: frame 2 (seq 1) at 8 ms; timer 18 ms
+Transmitted: 1 1 0 0
+Outstanding: 0 1 0 0
+Acknowledge: 1 0 0 0
+Frame LOST
+TIMEOUT at 18 ms
+Retransmitting same frame
+Window [2]: frame 2 (seq 1) at 18 ms; timer 28 ms
+Transmitted: 1 2 0 0
+Outstanding: 0 1 0 0
+Acknowledge: 1 0 0 0
+ACK 1 at 26 ms; timer stopped; sender elapsed 26 ms
+Transmitted: 1 2 0 0
+Outstanding: 0 0 0 0
+Acknowledge: 1 1 0 0
+Window [3]: frame 3 (seq 0) at 26 ms; timer 36 ms
+Transmitted: 1 2 1 0
+Outstanding: 0 0 1 0
+Acknowledge: 1 1 0 0
+ACK 0 at 34 ms; timer stopped; sender elapsed 34 ms
+Transmitted: 1 2 1 0
+Outstanding: 0 0 0 0
+Acknowledge: 1 1 1 0
+Window [4]: frame 4 (seq 1) at 34 ms; timer 44 ms
+Transmitted: 1 2 1 1
+Outstanding: 0 0 0 1
+Acknowledge: 1 1 1 0
+ACK 1 at 42 ms; timer stopped; sender elapsed 42 ms
+Transmitted: 1 2 1 1
+Outstanding: 0 0 0 0
+Acknowledge: 1 1 1 1
+Total transmissions: 5
+Total sender time: 42 ms
+
+--- RECEIVER ---
+Waiting for sender...
+Receiver window [1]: frame 1 (seq 0) at 5 ms ACCEPTED
+ACK 0 sent; receiver elapsed 5 ms
+Receiver window [2]: frame 2 (seq 1) at 23 ms ACCEPTED
+ACK 1 sent; receiver elapsed 23 ms
+Receiver window [3]: frame 3 (seq 0) at 31 ms ACCEPTED
+ACK 0 sent; receiver elapsed 31 ms
+Receiver window [4]: frame 4 (seq 1) at 39 ms ACCEPTED
+ACK 1 sent; receiver elapsed 39 ms
+Total receiver time: 39 ms
+
+Exit codes: sender 0, receiver 0
+
+Q11 — Class C private
+Sender command: ./s 
+Sender typed input:
+192.168.1.10
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter IPv4 address: Sending IP: 192.168.1.10
+
+--- RECEIVER ---
+Waiting for sender...
+IP address: 192.168.1.10
+Class: C
+Type: Private unicast
+Network ID bits: 24
+Host ID bits: 8
+Default mask: 255.255.255.0
+Network address: 192.168.1.0
+First usable host: 192.168.1.1
+Last usable host: 192.168.1.254
+Broadcast address: 192.168.1.255
+Total usable hosts: 254
+
+Exit codes: sender 0, receiver 0
+
+Q12 — Four subnets
+Sender command: ./s 
+Sender typed input:
+192.168.1.0
+24
+4
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter network address: Enter prefix (0-30): Enter number of subnets (1-20): Base Network      : 192.168.1.0/24
+Subnets Requested : 4
+Subnets Created   : 4
+Borrowed Bits     : 2
+New Prefix        : /26
+Subnet Mask       : 255.255.255.192
+Hosts per Subnet  : 62
+
+Subnet 1:
+  Network ID : 192.168.1.0/26
+  First Host : 192.168.1.1
+  Last Host  : 192.168.1.62
+  Broadcast  : 192.168.1.63
+
+Subnet 2:
+  Network ID : 192.168.1.64/26
+  First Host : 192.168.1.65
+  Last Host  : 192.168.1.126
+  Broadcast  : 192.168.1.127
+
+Subnet 3:
+  Network ID : 192.168.1.128/26
+  First Host : 192.168.1.129
+  Last Host  : 192.168.1.190
+  Broadcast  : 192.168.1.191
+
+Subnet 4:
+  Network ID : 192.168.1.192/26
+  First Host : 192.168.1.193
+  Last Host  : 192.168.1.254
+  Broadcast  : 192.168.1.255
+
+--- RECEIVER ---
+Waiting for sender...
+Base Network      : 192.168.1.0/24
+Subnets Requested : 4
+Subnets Created   : 4
+Borrowed Bits     : 2
+New Prefix        : /26
+Subnet Mask       : 255.255.255.192
+Hosts per Subnet  : 62
+
+Subnet 1:
+  Network ID : 192.168.1.0/26
+  First Host : 192.168.1.1
+  Last Host  : 192.168.1.62
+  Broadcast  : 192.168.1.63
+
+Subnet 2:
+  Network ID : 192.168.1.64/26
+  First Host : 192.168.1.65
+  Last Host  : 192.168.1.126
+  Broadcast  : 192.168.1.127
+
+Subnet 3:
+  Network ID : 192.168.1.128/26
+  First Host : 192.168.1.129
+  Last Host  : 192.168.1.190
+  Broadcast  : 192.168.1.191
+
+Subnet 4:
+  Network ID : 192.168.1.192/26
+  First Host : 192.168.1.193
+  Last Host  : 192.168.1.254
+  Broadcast  : 192.168.1.255
+
+Exit codes: sender 0, receiver 0
+
+Q13 — Two-way Hello
+Sender command: ./s 
+Sender typed input:
+Hello Server
+
+Receiver command: ./r 
+Receiver typed input:
+Hello Client
+
+--- SENDER ---
+Connected to server.
+Enter message: Message sent: Hello Server
+Received: Hello Client
+
+--- RECEIVER ---
+Waiting for sender...
+Message received: Hello Server
+Enter reply: Sent: Hello Client
+
+Exit codes: sender 0, receiver 0
+
+Q14 — sample.txt
+Sender command: ./s 
+Sender typed input:
+1
+sample.txt
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== TCP FILE TRANSFER =====
+1. Text File
+2. Audio File
+3. Video File
+Enter choice: Enter filename: Filename: sample.txt
+File Size: 34 bytes
+Protocol: TCP
+Bytes Sent: 34
+Progress: 100%
+Receiver Confirmation: SUCCESS
+File transferred successfully.
+
+--- RECEIVER ---
+Waiting for sender...
+Original File: sample.txt
+Received File: received.txt
+Expected Bytes: 34
+Received Bytes: 34
+File Size Match: YES
+File saved successfully.
+
+File byte-for-byte match: True
+Exit codes: sender 0, receiver 0
+
+Q14 — audio.mp3
+Sender command: ./s 
+Sender typed input:
+2
+audio.mp3
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== TCP FILE TRANSFER =====
+1. Text File
+2. Audio File
+3. Video File
+Enter choice: Enter filename: Filename: audio.mp3
+File Size: 2524 bytes
+Protocol: TCP
+Bytes Sent: 2524
+Progress: 100%
+Receiver Confirmation: SUCCESS
+File transferred successfully.
+
+--- RECEIVER ---
+Waiting for sender...
+Original File: audio.mp3
+Received File: received.mp3
+Expected Bytes: 2524
+Received Bytes: 2524
+File Size Match: YES
+File saved successfully.
+
+File byte-for-byte match: True
+Exit codes: sender 0, receiver 0
+
+Q14 — video.mp4
+Sender command: ./s 
+Sender typed input:
+3
+video.mp4
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== TCP FILE TRANSFER =====
+1. Text File
+2. Audio File
+3. Video File
+Enter choice: Enter filename: Filename: video.mp4
+File Size: 1713 bytes
+Protocol: TCP
+Bytes Sent: 1713
+Progress: 100%
+Receiver Confirmation: SUCCESS
+File transferred successfully.
+
+--- RECEIVER ---
+Waiting for sender...
+Original File: video.mp4
+Received File: received.mp4
+Expected Bytes: 1713
+Received Bytes: 1713
+File Size Match: YES
+File saved successfully.
+
+File byte-for-byte match: True
+Exit codes: sender 0, receiver 0
+
+Q15 — script.sh
+Sender command: ./s 
+Sender typed input:
+1
+script.sh
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== UDP FILE TRANSFER =====
+1. Script File
+2. Text File
+3. Audio File
+4. Video File
+Enter choice: Enter filename: Filename: script.sh
+File Size: 39 bytes
+Protocol: UDP
+Packet 1 sent (39 bytes), ACK 1 received
+Packet 2 sent (0 bytes), ACK 2 received
+Total Bytes Sent: 39
+Transfer Completed
+
+--- RECEIVER ---
+Waiting for sender...
+Received Filename: script.sh
+Expected Bytes: 39
+Packet 1 received (39 bytes), ACK 1 sent
+Packet 2 received (0 bytes), ACK 2 sent
+Total Bytes Received: 39
+File saved as: received.sh
+Transfer Successful
+
+File byte-for-byte match: True
+Exit codes: sender 0, receiver 0
+
+Q15 — sample.txt
+Sender command: ./s 
+Sender typed input:
+2
+sample.txt
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== UDP FILE TRANSFER =====
+1. Script File
+2. Text File
+3. Audio File
+4. Video File
+Enter choice: Enter filename: Filename: sample.txt
+File Size: 34 bytes
+Protocol: UDP
+Packet 1 sent (34 bytes), ACK 1 received
+Packet 2 sent (0 bytes), ACK 2 received
+Total Bytes Sent: 34
+Transfer Completed
+
+--- RECEIVER ---
+Waiting for sender...
+Received Filename: sample.txt
+Expected Bytes: 34
+Packet 1 received (34 bytes), ACK 1 sent
+Packet 2 received (0 bytes), ACK 2 sent
+Total Bytes Received: 34
+File saved as: received.txt
+Transfer Successful
+
+File byte-for-byte match: True
+Exit codes: sender 0, receiver 0
+
+Q15 — audio.mp3
+Sender command: ./s 
+Sender typed input:
+3
+audio.mp3
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== UDP FILE TRANSFER =====
+1. Script File
+2. Text File
+3. Audio File
+4. Video File
+Enter choice: Enter filename: Filename: audio.mp3
+File Size: 2524 bytes
+Protocol: UDP
+Packet 1 sent (1024 bytes), ACK 1 received
+Packet 2 sent (1024 bytes), ACK 2 received
+Packet 3 sent (476 bytes), ACK 3 received
+Packet 4 sent (0 bytes), ACK 4 received
+Total Bytes Sent: 2524
+Transfer Completed
+
+--- RECEIVER ---
+Waiting for sender...
+Received Filename: audio.mp3
+Expected Bytes: 2524
+Packet 1 received (1024 bytes), ACK 1 sent
+Packet 2 received (1024 bytes), ACK 2 sent
+Packet 3 received (476 bytes), ACK 3 sent
+Packet 4 received (0 bytes), ACK 4 sent
+Total Bytes Received: 2524
+File saved as: received.mp3
+Transfer Successful
+
+File byte-for-byte match: True
+Exit codes: sender 0, receiver 0
+
+Q15 — video.mp4
+Sender command: ./s 
+Sender typed input:
+4
+video.mp4
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+===== UDP FILE TRANSFER =====
+1. Script File
+2. Text File
+3. Audio File
+4. Video File
+Enter choice: Enter filename: Filename: video.mp4
+File Size: 1713 bytes
+Protocol: UDP
+Packet 1 sent (1024 bytes), ACK 1 received
+Packet 2 sent (689 bytes), ACK 2 received
+Packet 3 sent (0 bytes), ACK 3 received
+Total Bytes Sent: 1713
+Transfer Completed
+
+--- RECEIVER ---
+Waiting for sender...
+Received Filename: video.mp4
+Expected Bytes: 1713
+Packet 1 received (1024 bytes), ACK 1 sent
+Packet 2 received (689 bytes), ACK 2 sent
+Packet 3 received (0 bytes), ACK 3 sent
+Total Bytes Received: 1713
+File saved as: received.mp4
+Transfer Successful
+
+File byte-for-byte match: True
+Exit codes: sender 0, receiver 0
+
+Q16 — Directed graph
+Sender command: ./s 
+Sender typed input:
+4
+5
+0 1 1
+0 2 4
+1 2 2
+1 3 5
+2 3 1
+0
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter number of vertices: Enter number of edges: Vertex Mapping:
+0 = A
+1 = B
+2 = C
+3 = D
+Enter edges (source destination weight):
+Enter source vertex: Source Node: A
+Graph sent successfully.
+
+--- RECEIVER ---
+Waiting for sender...
+=== BELLMAN-FORD / RIP (cost model) ===
+LEVEL 0 - INITIALIZATION
+Node        A    B    C    D
+Distance    0  INF  INF  INF
+
+LEVEL 1 - ITERATION 1
+A -> B: 0 + 1 = 1 (Updated)
+A -> C: 0 + 4 = 4 (Updated)
+B -> C: Skipped (unreachable)
+B -> D: Skipped (unreachable)
+C -> D: Skipped (unreachable)
+Node        A    B    C    D
+Distance    0    1    4  INF
+
+LEVEL 2 - ITERATION 2
+A -> B: 0 + 1 = 1 (No change)
+A -> C: 0 + 4 = 4 (No change)
+B -> C: 1 + 2 = 3 (Updated)
+B -> D: 1 + 5 = 6 (Updated)
+C -> D: 4 + 1 = 5 (Updated)
+Node        A    B    C    D
+Distance    0    1    3    5
+
+LEVEL 3 - ITERATION 3
+A -> B: 0 + 1 = 1 (No change)
+A -> C: 0 + 4 = 4 (No change)
+B -> C: 1 + 2 = 3 (No change)
+B -> D: 1 + 5 = 6 (No change)
+C -> D: 3 + 1 = 4 (Updated)
+Node        A    B    C    D
+Distance    0    1    3    4
+Routing table converged.
+Negative cycle: Not detected (nonnegative link costs)
+Final routing table:
+Destination  Cost  Next Hop  Shortest Path
+A            0     -         A
+B            1     B         A -> B
+C            3     B         A -> B -> C
+D            4     B         A -> B -> C -> D
+=== DIJKSTRA / OSPF ===
+Initial Distance Table:
+Node        A    B    C    D
+Distance    0  INF  INF  INF
+
+STEP 1: Selected A, Minimum Distance 0
+A -> B: 0 + 1 = 1 (Updated)
+A -> C: 0 + 4 = 4 (Updated)
+Node        A    B    C    D
+Distance    0    1    4  INF
+Visited: A
+
+STEP 2: Selected B, Minimum Distance 1
+B -> C: 1 + 2 = 3 (Updated)
+B -> D: 1 + 5 = 6 (Updated)
+Node        A    B    C    D
+Distance    0    1    3    6
+Visited: A B
+
+STEP 3: Selected C, Minimum Distance 3
+C -> D: 3 + 1 = 4 (Updated)
+Node        A    B    C    D
+Distance    0    1    3    4
+Visited: A B C
+
+STEP 4: Selected D, Minimum Distance 4
+Node        A    B    C    D
+Distance    0    1    3    4
+Visited: A B C D
+Destination  Cost  Next Hop  Shortest Path
+A            0     -         A
+B            1     B         A -> B
+C            3     B         A -> B -> C
+D            4     B         A -> B -> C -> D
+
+Exit codes: sender 0, receiver 0
+
+Q17 — Directed graph
+Sender command: ./s 
+Sender typed input:
+4
+5
+0 1 1
+0 2 4
+1 2 2
+1 3 5
+2 3 1
+0
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter number of vertices: Enter number of edges: Vertex Mapping:
+0 = A
+1 = B
+2 = C
+3 = D
+Enter edges (source destination weight):
+Enter source vertex: Source Node: A
+Graph sent successfully.
+
+--- RECEIVER ---
+Waiting for sender...
+=== DIJKSTRA / OSPF ===
+Initial Distance Table:
+Node        A    B    C    D
+Distance    0  INF  INF  INF
+
+STEP 1: Selected A, Minimum Distance 0
+A -> B: 0 + 1 = 1 (Updated)
+A -> C: 0 + 4 = 4 (Updated)
+Node        A    B    C    D
+Distance    0    1    4  INF
+Visited: A
+
+STEP 2: Selected B, Minimum Distance 1
+B -> C: 1 + 2 = 3 (Updated)
+B -> D: 1 + 5 = 6 (Updated)
+Node        A    B    C    D
+Distance    0    1    3    6
+Visited: A B
+
+STEP 3: Selected C, Minimum Distance 3
+C -> D: 3 + 1 = 4 (Updated)
+Node        A    B    C    D
+Distance    0    1    3    4
+Visited: A B C
+
+STEP 4: Selected D, Minimum Distance 4
+Node        A    B    C    D
+Distance    0    1    3    4
+Visited: A B C D
+Destination  Cost  Next Hop  Shortest Path
+A            0     -         A
+B            1     B         A -> B
+C            3     B         A -> B -> C
+D            4     B         A -> B -> C -> D
+
+Exit codes: sender 0, receiver 0
+
+Q18 — Synthetic Ethernet capture
+Sender command: ./s sample.pcap
+Sender typed input:
+(none)
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Sent captured frame 1 (54 bytes)
+Sent captured frame 2 (46 bytes)
+
+--- RECEIVER ---
+Waiting for Ethernet frames...
+
+--- Frame 1 (54 bytes) ---
+Ethernet destination: 02:00:00:00:00:02
+Ethernet source: 02:00:00:00:00:01
+EtherType: 0x0800
+IPv4 source: 192.0.2.1
+IPv4 destination: 192.0.2.2
+IHL: 20 bytes, Total length: 40, TTL: 64, Protocol: 6, Checksum: 0xB6CB
+TCP source port: 12346, destination port: 8080
+TCP sequence: 100, ACK number: 0, header: 20 bytes, flags: 0x02, window: 4096, checksum: 0xCBB0
+
+--- Frame 2 (46 bytes) ---
+Ethernet destination: 02:00:00:00:00:02
+Ethernet source: 02:00:00:00:00:01
+EtherType: 0x0800
+IPv4 source: 192.0.2.1
+IPv4 destination: 192.0.2.2
+IHL: 20 bytes, Total length: 32, TTL: 64, Protocol: 17, Checksum: 0xB6C8
+UDP source port: 12345, destination port: 9000, length: 12, checksum: 0x0000
+Analysed 2 frames
+
+Exit codes: sender 0, receiver 0
+
+Q19 — Four subnets
+Sender command: ./s 
+Sender typed input:
+192.168.1.0
+24
+4
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter network address: Enter prefix (0-30): Enter number of subnets (1-20): Base Network      : 192.168.1.0/24
+Subnets Requested : 4
+Subnets Created   : 4
+Borrowed Bits     : 2
+New Prefix        : /26
+Subnet Mask       : 255.255.255.192
+Hosts per Subnet  : 62
+
+Subnet 1:
+  Network ID : 192.168.1.0/26
+  First Host : 192.168.1.1
+  Last Host  : 192.168.1.62
+  Broadcast  : 192.168.1.63
+
+Subnet 2:
+  Network ID : 192.168.1.64/26
+  First Host : 192.168.1.65
+  Last Host  : 192.168.1.126
+  Broadcast  : 192.168.1.127
+
+Subnet 3:
+  Network ID : 192.168.1.128/26
+  First Host : 192.168.1.129
+  Last Host  : 192.168.1.190
+  Broadcast  : 192.168.1.191
+
+Subnet 4:
+  Network ID : 192.168.1.192/26
+  First Host : 192.168.1.193
+  Last Host  : 192.168.1.254
+  Broadcast  : 192.168.1.255
+
+--- RECEIVER ---
+Waiting for sender...
+Base Network      : 192.168.1.0/24
+Subnets Requested : 4
+Subnets Created   : 4
+Borrowed Bits     : 2
+New Prefix        : /26
+Subnet Mask       : 255.255.255.192
+Hosts per Subnet  : 62
+
+Subnet 1:
+  Network ID : 192.168.1.0/26
+  First Host : 192.168.1.1
+  Last Host  : 192.168.1.62
+  Broadcast  : 192.168.1.63
+
+Subnet 2:
+  Network ID : 192.168.1.64/26
+  First Host : 192.168.1.65
+  Last Host  : 192.168.1.126
+  Broadcast  : 192.168.1.127
+
+Subnet 3:
+  Network ID : 192.168.1.128/26
+  First Host : 192.168.1.129
+  Last Host  : 192.168.1.190
+  Broadcast  : 192.168.1.191
+
+Subnet 4:
+  Network ID : 192.168.1.192/26
+  First Host : 192.168.1.193
+  Last Host  : 192.168.1.254
+  Broadcast  : 192.168.1.255
+
+Exit codes: sender 0, receiver 0
+
+Q20 — Byte count
+Sender command: ./s 
+Sender typed input:
+HELLO CN
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter sentence: Frame: HELLO, Byte Count: 6
+Frame: CN, Byte Count: 3
+Final Frame: 6HELLO3CN
+
+--- RECEIVER ---
+Waiting for sender...
+Received Frame: 6HELLO3CN
+Count = 6 -> Data = HELLO
+Count = 3 -> Data = CN
+Recovered Data: HELLO CN
+
+Exit codes: sender 0, receiver 0
+
+Q21 — Byte stuffing
+Sender command: ./s 
+Sender typed input:
+ABFEC
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter data: Flag: F, Escape: E
+Stuffed Data: ABEFEEC
+Final Frame: FABEFEECF
+
+--- RECEIVER ---
+Waiting for sender...
+Received Frame: FABEFEECF
+Recovered Data: ABFEC
+
+Exit codes: sender 0, receiver 0
+
+Q22 — Bit stuffing
+Sender command: ./s 
+Sender typed input:
+01111110111110
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter binary data: Original Data: 01111110111110
+Stuffed Data: 0111110101111100
+Inserted Bits: 2
+Final Frame: 01111110011111010111110001111110
+
+--- RECEIVER ---
+Waiting for sender...
+Received Frame: 01111110011111010111110001111110
+Flags Removed: 0111110101111100
+Stuffed Bits Removed: 2
+Recovered Data: 01111110111110
+
+Exit codes: sender 0, receiver 0
+
+Q23 — Synthetic Ethernet capture
+Sender command: ./s sample.pcap
+Sender typed input:
+(none)
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Sent captured frame 1 (54 bytes)
+Sent captured frame 2 (46 bytes)
+
+--- RECEIVER ---
+Waiting for Ethernet frames...
+
+--- Frame 1 (54 bytes) ---
+Ethernet destination: 02:00:00:00:00:02
+Ethernet source: 02:00:00:00:00:01
+EtherType: 0x0800
+IPv4 source: 192.0.2.1
+IPv4 destination: 192.0.2.2
+IHL: 20 bytes, Total length: 40, TTL: 64, Protocol: 6, Checksum: 0xB6CB
+TCP source port: 12346, destination port: 8080
+TCP sequence: 100, ACK number: 0, header: 20 bytes, flags: 0x02, window: 4096, checksum: 0xCBB0
+
+--- Frame 2 (46 bytes) ---
+Ethernet destination: 02:00:00:00:00:02
+Ethernet source: 02:00:00:00:00:01
+EtherType: 0x0800
+IPv4 source: 192.0.2.1
+IPv4 destination: 192.0.2.2
+IHL: 20 bytes, Total length: 32, TTL: 64, Protocol: 17, Checksum: 0xB6C8
+UDP source port: 12345, destination port: 9000, length: 12, checksum: 0x0000
+Analysed 2 frames
+
+Exit codes: sender 0, receiver 0
+
+Q24 — VLSM
+Sender command: ./s 
+Sender typed input:
+192.168.1.0
+24
+4
+60
+30
+12
+6
+
+Receiver command: ./r 
+Receiver typed input:
+(none)
+--- SENDER ---
+Enter network address: Enter prefix (0-30): Enter number of subnets (1-20): Hosts needed for subnet 1: Hosts needed for subnet 2: Hosts needed for subnet 3: Hosts needed for subnet 4: Base Network      : 192.168.1.0/24
+Subnets Requested : 4
+
+Subnet 1:
+  Required Hosts : 60
+  Allocated Hosts: 62
+  Network ID : 192.168.1.0/26
+  Subnet Mask: 255.255.255.192
+  First Host : 192.168.1.1
+  Last Host  : 192.168.1.62
+  Broadcast  : 192.168.1.63
+
+Subnet 2:
+  Required Hosts : 30
+  Allocated Hosts: 30
+  Network ID : 192.168.1.64/27
+  Subnet Mask: 255.255.255.224
+  First Host : 192.168.1.65
+  Last Host  : 192.168.1.94
+  Broadcast  : 192.168.1.95
+
+Subnet 3:
+  Required Hosts : 12
+  Allocated Hosts: 14
+  Network ID : 192.168.1.96/28
+  Subnet Mask: 255.255.255.240
+  First Host : 192.168.1.97
+  Last Host  : 192.168.1.110
+  Broadcast  : 192.168.1.111
+
+Subnet 4:
+  Required Hosts : 6
+  Allocated Hosts: 6
+  Network ID : 192.168.1.112/29
+  Subnet Mask: 255.255.255.248
+  First Host : 192.168.1.113
+  Last Host  : 192.168.1.118
+  Broadcast  : 192.168.1.119
+
+--- RECEIVER ---
+Waiting for sender...
+Base Network      : 192.168.1.0/24
+Subnets Requested : 4
+
+Subnet 1:
+  Required Hosts : 60
+  Allocated Hosts: 62
+  Network ID : 192.168.1.0/26
+  Subnet Mask: 255.255.255.192
+  First Host : 192.168.1.1
+  Last Host  : 192.168.1.62
+  Broadcast  : 192.168.1.63
+
+Subnet 2:
+  Required Hosts : 30
+  Allocated Hosts: 30
+  Network ID : 192.168.1.64/27
+  Subnet Mask: 255.255.255.224
+  First Host : 192.168.1.65
+  Last Host  : 192.168.1.94
+  Broadcast  : 192.168.1.95
+
+Subnet 3:
+  Required Hosts : 12
+  Allocated Hosts: 14
+  Network ID : 192.168.1.96/28
+  Subnet Mask: 255.255.255.240
+  First Host : 192.168.1.97
+  Last Host  : 192.168.1.110
+  Broadcast  : 192.168.1.111
+
+Subnet 4:
+  Required Hosts : 6
+  Allocated Hosts: 6
+  Network ID : 192.168.1.112/29
+  Subnet Mask: 255.255.255.248
+  First Host : 192.168.1.113
+  Last Host  : 192.168.1.118
+  Broadcast  : 192.168.1.119
+
+Exit codes: sender 0, receiver 0

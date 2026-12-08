@@ -1,0 +1,80 @@
+INPUTS (in order)
+5
+1
+2
+6
+1
+3
+
+SENDER OUTPUT
+Enter total number of packets: Enter transmission time (Tt) in ms: Enter propagation time (Tp) in ms: Enter timeout duration in ms: Enter number of packets to lose: Enter packet numbers to lose: 
+========== STOP AND WAIT ARQ ==========
+Total Packets         : 5
+Transmission Time     : 1 ms
+Propagation Time      : 2 ms
+RTT (2Tp)             : 4 ms
+Sender Window Size    : 1
+Receiver Window Size  : 1
+Sequence Bits         : 1
+Sequence Number Range : 0 to 1
+Timeout               : 6 ms
+Packets to Lose       : 3
+
+TIME             EVENT
+-----------------------------------------------
+0-1 ms	Transmitting Packet 1 (Seq 0)
+1-5 ms	Waiting for ACK or timeout
+5 ms		ACK 1 (Seq 0) received
+                 Outstanding: []
+5-6 ms	Transmitting Packet 2 (Seq 1)
+6-10 ms	Waiting for ACK or timeout
+10 ms		ACK 2 (Seq 1) received
+                 Outstanding: []
+10-11 ms	Transmitting Packet 3 (Seq 0)
+11-17 ms	Waiting for ACK or timeout
+17 ms		TIMEOUT for Packet 3!
+                 Retransmit Window: [3..3]
+17-18 ms	Retransmitting Packet 3 (Seq 0)
+18-22 ms	Waiting for ACK or timeout
+22 ms		ACK 3 (Seq 0) received
+                 Outstanding: []
+22-23 ms	Transmitting Packet 4 (Seq 1)
+23-27 ms	Waiting for ACK or timeout
+27 ms		ACK 4 (Seq 1) received
+                 Outstanding: []
+27-28 ms	Transmitting Packet 5 (Seq 0)
+28-32 ms	Waiting for ACK or timeout
+32 ms		ACK 5 (Seq 0) received
+                 Outstanding: []
+-----------------------------------------------
+Total Original Packets : 5
+Lost Packets           : 1
+Successful Packets     : 5
+Retransmissions        : 1
+Total Transmissions    : 6
+Total Time Required    : 32 ms
+Useful Link Utilization: 15.62%
+All packets transmitted successfully.
+
+RECEIVER OUTPUT
+========== STOP AND WAIT ARQ RECEIVER ==========
+Waiting for sender on UDP port 9002...
+3 ms	Packet 1 (Seq 0) received
+		ACK 1 sent
+8 ms	Packet 2 (Seq 1) received
+		ACK 2 sent
+13 ms	Packet 3 (Seq 0) simulated as LOST
+		No ACK sent
+20 ms	Retransmitted Packet 3 (Seq 0) received
+		ACK 3 sent
+25 ms	Packet 4 (Seq 1) received
+		ACK 4 sent
+30 ms	Packet 5 (Seq 0) received
+		ACK 5 sent
+
+Total Successful Packets : 5
+Total Simulated Losses   : 1
+Out-of-Order Discards    : 0
+Out-of-Order Buffered    : 0
+Total ACKs Sent          : 5
+All packets received successfully.
